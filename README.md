@@ -18,8 +18,9 @@ Wrangler from auto-configuring the project for OpenNext.
 
 ## Share links
 
-`public/_redirects` proxies `/t` and `/t/*` to `/t/index.html` with a 200 status
-so the page can read the token from the URL. `public/_headers` sets
+`public/_redirects` proxies `/t/*` to `/open` with a 200 status so the page can
+read the token from the URL. The fallback lives at `/open` rather than `/t` so
+the proxy target cannot match the share-link rule again. `public/_headers` sets
 `application/json` for `.well-known/assetlinks.json`.
 
 ## Android App Links
