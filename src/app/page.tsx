@@ -3,6 +3,7 @@ import { Hero } from '@/components/Hero';
 import { Install } from '@/components/Install';
 import { Ledger } from '@/components/Ledger';
 import { Nav } from '@/components/Nav';
+import { Support } from '@/components/Support';
 import { UpdatesSection } from '@/components/UpdatesSection';
 import { latestUpdate } from '@/updates';
 
@@ -43,6 +44,7 @@ export default function HomePage() {
         <Ledger />
         <Install />
         <UpdatesSection />
+        <Support />
       </main>
 
       <Footer />

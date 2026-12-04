@@ -21,3 +21,11 @@ export const RELEASES_URL = `${GITHUB_URL}/releases`;
 
 /** Support / privacy / bug reports. */
 export const CONTACT_EMAIL = 'prabaljaiswal69420@gmail.com';
+
+/**
+ * Contact details shown in the Support section.
+ * Placeholders for now — swap these for the live support channels before launch.
+ */
+export const SUPPORT_EMAIL = 'support@splitie.xyz';
+export const SUPPORT_PHONE = '+91 90000 00000';
+export const SUPPORT_HOURS = 'Mon–Fri · 9:00–18:00 IST';

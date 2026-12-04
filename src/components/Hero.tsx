@@ -2,6 +2,7 @@ import { APK_URL } from '@/config';
 import { latestUpdate } from '@/updates';
 import { Icon } from './Icons';
 import { PhoneMockup } from './PhoneMockup';
+import { PhoneTilt } from './PhoneTilt';
 
 export function Hero() {
   return (
@@ -46,7 +47,9 @@ export function Hero() {
             ₹3,480
           </span>
           <div className="hero-phone">
-            <PhoneMockup />
+            <PhoneTilt>
+              <PhoneMockup />
+            </PhoneTilt>
           </div>
         </div>
       </div>

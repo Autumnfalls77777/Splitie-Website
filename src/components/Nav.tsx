@@ -10,6 +10,7 @@ const links = [
   { href: '#features', label: 'The app' },
   { href: '#install', label: 'Install' },
   { href: '#updates', label: "What's new" },
+  { href: '#support', label: 'Support' },
 ];
 
 export function Nav() {
