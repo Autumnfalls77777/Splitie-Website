@@ -1,4 +1,4 @@
-import { APK_URL, RELEASES_URL, SHA256 } from '@/config';
+import { APK_URL, APK_VERSION, RELEASES_URL, SHA256 } from '@/config';
 import { CopyButton } from './CopyButton';
 import { Icon } from './Icons';
 
@@ -32,8 +32,7 @@ export function Install() {
               {' '}Android.
             </h2>
             <p className="install-lede">
-              Direct APK. Android 7.0 or newer. About a minute, including the part Android makes
-              look scary.
+              Splitie v{APK_VERSION} · Android 7.0 or newer.
             </p>
           </div>
 

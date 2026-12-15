@@ -1,14 +1,7 @@
-/**
- * Single source of truth for the website's release metadata.
- *
- * To publish a new release, add an entry at the TOP of `updates`, update the
- * version in app.json, and point APK_URL/SHA256 at the new build in config.ts.
- */
-
+/** Optional release notes, newest first. GitHub supplies the current APK version and digest. */
 export type UpdateType = 'apk' | 'auto';
 
 export type UpdateEntry = {
-  /** Shown in the hero, the timeline and the install guide. */
   version: string;
   /** YYYY-MM-DD */
   date: string;
@@ -45,6 +38,3 @@ export const updates: UpdateEntry[] = [
     type: 'apk',
   },
 ];
-
-/** Newest entry first, used by the hero line and the install guide. */
-export const latestUpdate = updates[0];

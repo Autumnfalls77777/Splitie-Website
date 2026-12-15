@@ -1,5 +1,4 @@
-import { CONTACT_EMAIL, RELEASES_URL } from '@/config';
-import { latestUpdate } from '@/updates';
+import { APK_VERSION, CONTACT_EMAIL, RELEASES_URL } from '@/config';
 import { Icon } from './Icons';
 import { Logo } from './Logo';
 
@@ -82,7 +81,7 @@ export function Footer() {
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Splitie. Made by Autumn (Prabal Jaiswal).</p>
           <p>
-            Android 7.0+ · v{latestUpdate.version} · Not on the Play Store.
+            Android 7.0+ · v{APK_VERSION} · Not on the Play Store.
           </p>
         </div>
       </div>

@@ -5,7 +5,7 @@ import { Ledger } from '@/components/Ledger';
 import { Nav } from '@/components/Nav';
 import { Support } from '@/components/Support';
 import { UpdatesSection } from '@/components/UpdatesSection';
-import { latestUpdate } from '@/updates';
+import { APK_VERSION } from '@/config';
 
 const structuredData = {
   '@context': 'https://schema.org',
@@ -13,7 +13,7 @@ const structuredData = {
   name: 'Splitie',
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'Android 7.0+',
-  softwareVersion: latestUpdate.version,
+  softwareVersion: APK_VERSION,
   description:
     'Split shared trip expenses, see who owes whom, settle up and send gentle reminders.',
   offers: {

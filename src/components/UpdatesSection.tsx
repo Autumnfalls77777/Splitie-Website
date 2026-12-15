@@ -1,3 +1,4 @@
+import { APK_DATE, APK_VERSION, RELEASES_URL } from '@/config';
 import { updates, type UpdateEntry } from '@/updates';
 import { Icon } from './Icons';
 
@@ -48,7 +49,8 @@ function UpdateRow({ entry }: { entry: UpdateEntry }) {
 }
 
 export function UpdatesSection() {
-  const [latest, ...older] = updates;
+  const latest = updates.find(entry => entry.version === APK_VERSION);
+  const older = updates.filter(entry => entry !== latest);
 
   return (
     <section id="updates" className="updates-section">
@@ -62,7 +64,17 @@ export function UpdatesSection() {
         </div>
 
         <div>
-          {latest ? <UpdateRow entry={latest} /> : null}
+          {latest ? (
+            <UpdateRow entry={latest} />
+          ) : (
+            <article className="update-row">
+              <div className="update-meta">
+                <p className="update-version">v{APK_VERSION}</p>
+                <time className="update-date" dateTime={APK_DATE}>{formatDate(APK_DATE)}</time>
+              </div>
+              <h3><a href={RELEASES_URL}>Read the release notes on GitHub</a></h3>
+            </article>
+          )}
 
           {older.length > 0 ? (
             <details className="older-updates">

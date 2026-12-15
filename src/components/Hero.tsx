@@ -1,5 +1,4 @@
-import { APK_URL } from '@/config';
-import { latestUpdate } from '@/updates';
+import { APK_URL, APK_VERSION } from '@/config';
 import { Icon } from './Icons';
 import { PhoneMockup } from './PhoneMockup';
 import { PhoneTilt } from './PhoneTilt';
@@ -36,7 +35,7 @@ export function Hero() {
             </div>
 
             <p className="hero-status">
-              v{latestUpdate.version} · Android 7.0+ · Direct APK, no Play Store needed.
+              v{APK_VERSION} · Android 7.0+ · Direct APK, no Play Store needed.
             </p>
           </div>
         </div>

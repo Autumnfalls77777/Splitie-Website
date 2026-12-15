@@ -2,11 +2,20 @@
 
 Next.js exports the marketing site into `out/`. A Cloudflare Worker serves trip summaries and verified app associations. Deploy the Worker and assets together on splitie.xyz.
 
+## Android releases
+
+Publish a stable GitHub release with a tag such as `v1.0.2` and an asset named `splitie.apk`.
+Run the website build and deploy the resulting static site after publication. Each build
+reads the latest release from GitHub and pins all download buttons to the same tag as
+the displayed version and SHA-256. Publishing a release alone does not rebuild the site.
+If GitHub is unreachable or the asset or digest is missing, the build stops. Fix the
+release or retry the build. Optional notes in `src/updates.ts` only affect the changelog.
+
 ## Configure and deploy
 
 1. Apply Splitie's Supabase migrations through 20261219000000. Set Worker secrets `SUPABASE_URL` (no trailing slash) and `SUPABASE_PUBLISHABLE_KEY` using `npx wrangler secret put NAME`. Use the public client key only. For local Wrangler development, put these in ignored `.dev.vars`.
 2. Set `APPLE_TEAM_ID` to the signing team's ten-character ID. Until configured the Apple association has no destinations. The Android certificate in wrangler.jsonc came from the signed APK with SHA-256 starting 2a83f521. When rotating keys, list certificate fingerprints separated by commas. Only include trusted release keys on production.
-3. Run `npm ci`, `node --test worker.test.mjs`, `npm run build` and `npx wrangler dev`. Test a real enabled token, a revoked token and a signed-out browser. Deploy with `npx wrangler deploy`. Confirm DNS routes splitie.xyz to this Worker including /.well-known, /api/public/trips and /t.
+3. Run `npm ci`, `node --test worker.test.mjs release.test.mjs`, `npm run build` and `npx wrangler dev`. Test a real enabled token, a revoked token and a signed-out browser. Deploy with `npx wrangler deploy`. Confirm DNS routes splitie.xyz to this Worker including /.well-known, /api/public/trips and /t.
 4. Check both association URLs return JSON with status 200 over HTTPS without redirects. Rebuild the native app after changing associations.
 
 ## Sharing
