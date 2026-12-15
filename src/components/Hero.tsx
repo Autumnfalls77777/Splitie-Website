@@ -16,8 +16,7 @@ export function Hero() {
             </h1>
 
             <p className="hero-lede">
-              One tab for every shared trip. Add what was spent, see who owes whom, and settle in the
-              fewest transfers.
+              One tab for every shared trip. Add what was spent, see who owes whom, and settle directly.
             </p>
 
             <div className="hero-actions">

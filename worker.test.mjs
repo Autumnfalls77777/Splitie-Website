@@ -14,17 +14,18 @@ const call = (path, options={}, method='GET') => worker.fetch(
 const row = {
   trip_name:'Goa <script>', emoji:'🌴', start_date:'2026-03-02',end_date:'2026-03-04',
   trip_id:'private',currency:'INR', total_paise:200,
+  direct_transfers:[{from:1,to:0,amount_paise:100,extra:"private"}],
   members:[{name:'A Secret',balance_paise:100,email:'private'}, {name:'B',balance_paise:-100}],
   expenses:[{title:'<script>',payer_name:'A Secret',amount_paise:200,date:'2026-03-03',time:'19:05',category:'food',note:'private'}],
   categories:[{category:'food',amount_paise:200}],
 };
-test('public response allows only summary fields and computes payments',async t=>{
+test('public response allows only summary fields and keeps direct payments',async t=>{
   t.mock.method(globalThis,'fetch',async()=>Response.json(row));
   const res = await call('/api/public/trips/'+token);
   assert.equal(res.headers.get('cache-control'),'private, no-store');
   const data = await res.json();
   assert.doesNotMatch(JSON.stringify(data),/Secret|private/);
-  assert.deepEqual(data.transfers,[{from:1,to:0,amount_paise:100}]);
+  assert.deepEqual(data.direct_transfers,[{from:1,to:0,amount_paise:100}]);
 });
 test('renders preview without scripts, private data or join links',async t=>{
   t.mock.method(globalThis,'fetch',async()=>Response.json(row));
@@ -61,4 +62,9 @@ test('older trip links render on the original URL without detailed expense field
   assert.match(html,/content="#0F1308"/);
   assert.ok(html.includes('splitie://t/' + token));
   assert.doesNotMatch(html,/No expenses yet|play\.google|—|–|\/open\//);
+});
+test('old net-only summaries never invent a lender',async t=>{
+  t.mock.method(globalThis,'fetch',async()=>Response.json({...row, direct_transfers:undefined}));
+  const data = await (await call('/api/public/trips/'+token)).json();
+  assert.deepEqual(data.direct_transfers,[]);
 });

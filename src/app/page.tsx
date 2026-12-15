@@ -15,7 +15,7 @@ const structuredData = {
   operatingSystem: 'Android 7.0+',
   softwareVersion: latestUpdate.version,
   description:
-    'Split shared trip expenses, see who owes whom with the fewest transfers, settle up and send gentle reminders.',
+    'Split shared trip expenses, see who owes whom, settle up and send gentle reminders.',
   offers: {
     '@type': 'Offer',
     price: '0',

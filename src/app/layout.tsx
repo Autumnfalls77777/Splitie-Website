@@ -4,7 +4,7 @@ import './globals.css';
 
 const title = 'Splitie — Split the bill. Keep the memories.';
 const description =
-  'A free Android app for shared trips. Split expenses, see who owes whom, and settle in the fewest transfers.';
+  'A free Android app for shared trips. Split expenses, see who owes whom, and settle directly.';
 
 export const metadata: Metadata = {
   title,

@@ -12,21 +12,15 @@ const first = name => String(name || 'Member').trim().split(/\s+/)[0];
 // Only pass explicit public fields through, even if the RPC gains new fields.
 function summary(row) {
   const members = row.members.map(m => ({ name: first(m.name), balance_paise: Number(m.balance_paise) }));
-  const side = sign => members.map((m,index) => ({index, amount: m.balance_paise * sign}))
-    .filter(m => m.amount > 0).sort((a,b) => b.amount - a.amount);
-  const creditors = side(1), debtors = side(-1), transfers = [];
-  let i = 0, j = 0;
-  while (creditors[i] && debtors[j]) {
-    const to = creditors[i], from = debtors[j];
-    const amount = Math.min(to.amount, from.amount);
-    transfers.push({from: from.index, to: to.index, amount_paise: amount});
-    if (!(to.amount -= amount)) i++;
-    if (!(from.amount -= amount)) j++;
-  }
+  // Never guess the original lender from group totals.
+  const transfers = (row.direct_transfers ?? [])
+    .filter(t => Number.isInteger(t.from) && Number.isInteger(t.to) && members[t.from] && members[t.to]
+      && t.from !== t.to && Number.isSafeInteger(t.amount_paise) && t.amount_paise > 0)
+    .map(({from, to, amount_paise}) => ({from, to, amount_paise}));
   return {
     trip_name: row.trip_name, emoji: row.emoji, cover: row.cover,
     start_date: row.start_date, end_date: row.end_date,
-    currency: row.currency, total_paise: Number(row.total_paise), members, transfers,
+    currency: row.currency, total_paise: Number(row.total_paise), members, direct_transfers: transfers,
     expenses: (row.expenses ?? []).map(e => ({
       title: e.title, amount_paise: Number(e.amount_paise), payer_name: first(e.payer_name),
       date: e.date, time: e.time, category: e.category,
@@ -69,8 +63,8 @@ function render(data, token) {
     <span>Total spent</span><strong>${money(data.total_paise)}</strong></header>
     <aside><a href="splitie://t/${token}">Open in Splitie</a><a href="https://www.splitie.xyz">Get the app</a></aside>
     <article><div>
-    ${section('Who owes whom', data.transfers.map(t => line(name(t.from)+' → '+name(t.to),money(t.amount_paise))))}
-    ${section('Balances', data.members.map(m => line(m.name, m.balance_paise ? money(m.balance_paise) : 'Settled',
+    ${section('Who owes whom', data.direct_transfers.map(t => line(name(t.from)+' → '+name(t.to),money(t.amount_paise))))}
+    ${section('Net balances', data.members.map(m => line(m.name, m.balance_paise ? money(m.balance_paise) : 'Even',
       m.balance_paise > 0 ? 'Gets back' : m.balance_paise < 0 ? 'Owes' : '')))}
     ${section('By category', data.categories.map(c => line(c.category,money(c.amount_paise))))}
     </div><div>${section('Expenses', data.expenses.map(e => line(e.title, money(e.amount_paise),

@@ -7,7 +7,7 @@ const features = [
   },
   {
     title: 'Square it.',
-    body: 'See the fewest transfers that clear the trip, then mark a payment as made.',
+    body: 'See what each person owes you, then mark a payment as made.',
   },
   {
     title: 'Keep it.',
