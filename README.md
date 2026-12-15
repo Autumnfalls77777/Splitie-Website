@@ -1,52 +1,16 @@
 # Splitie website
 
-Static Next.js site for the Splitie marketing page and public trip links.
+Next.js exports the marketing site into `out/`. A Cloudflare Worker serves trip summaries and verified app associations. Deploy the Worker and assets together on splitie.xyz.
 
-## Cloudflare deployment
+## Configure and deploy
 
-This repo deploys as a Worker with static assets. It is not an OpenNext app.
+1. Apply Splitie's Supabase migrations through 20261218000000. Set Worker secrets `SUPABASE_URL` (no trailing slash) and `SUPABASE_PUBLISHABLE_KEY` using `npx wrangler secret put NAME`. Use the public client key only. For local Wrangler development, put these in ignored `.dev.vars`.
+2. Set `APPLE_TEAM_ID` to the signing team's ten-character ID. Until configured the Apple association has no destinations. The Android certificate in wrangler.jsonc came from the signed APK with SHA-256 starting 2a83f521. When rotating keys, list certificate fingerprints separated by commas. Only include trusted release keys on production.
+3. Run `npm ci`, `node --test worker.test.mjs`, `npm run build` and `npx wrangler dev`. Test a real enabled token, a revoked token and a signed-out browser. Deploy with `npx wrangler deploy`. Confirm DNS routes splitie.xyz to this Worker including /.well-known, /api/public/trips and /t.
+4. Check both association URLs return JSON with status 200 over HTTPS without redirects. Rebuild the native app after changing associations.
 
-- **Build command:** `npm run build`
-- **Deploy command:** `npx wrangler deploy`
-- **Root directory:** repo root
-- **Framework preset:** None (do not choose Next.js/OpenNext)
-- **Output:** `./out`, configured in `wrangler.jsonc`
+## Sharing
 
-`wrangler.jsonc` intentionally has no `main` entrypoint. Cloudflare serves the
-static export from `out/`. Keeping a Wrangler config in the repo also prevents
-Wrangler from auto-configuring the project for OpenNext.
+GET /api/public/trips/{token} returns a sanitized summary. Transfer indices refer to the returned members array. GET /t/{token} renders the same data with Open Graph metadata. Both use the public read-only RPC without forwarding session cookies, and share a per-IP limit of 60 requests per minute per Cloudflare location. Responses use no-store so revoked links fail on subsequent requests. Messaging services may independently cache previews.
 
-## Share links
-
-`public/_redirects` proxies `/t/*` to `/open` with a 200 status so the page can
-read the token from the URL. The fallback lives at `/open` rather than `/t` so
-the proxy target cannot match the share-link rule again. `public/_headers` sets
-`application/json` for `.well-known/assetlinks.json`.
-
-## Android App Links
-
-1. Build a new APK/AAB after the `intentFilters` entry in `app.json` lands.
-   App Links are native config, so they do not ship over the air.
-2. Get the signing certificate fingerprint:
-
-   ```bash
-   eas credentials
-   ```
-
-   Choose Android → the `release-apk` profile → **Keystore** and copy the
-   **SHA-256 certificate fingerprint**.
-3. Paste it into `public/.well-known/assetlinks.json`, replacing
-   `REPLACE_WITH_SHA256_FINGERPRINT_FROM_EAS_CREDENTIALS`. Keep the colons and
-   use uppercase hex.
-4. Deploy the site, then verify:
-
-   ```bash
-   curl -i https://splitie.xyz/.well-known/assetlinks.json
-   adb shell am start -a android.intent.action.VIEW -d "https://splitie.xyz/t/test"
-   ```
-
-   Cloudflare serves `.json` as `application/json` without a redirect.
-
-Until the new build is installed, the page's **Open in Splitie** button still
-opens the app through the `splitie://t/<token>` scheme, which the current
-release already supports.
+The download button opens the website's APK download page. There is no store listing. Never put real share URLs in public issue reports or fixtures.

@@ -1,0 +1,118 @@
+const origin = 'https://splitie.xyz';
+const headers = {
+  'Cache-Control': 'private, no-store',
+  'X-Robots-Tag': 'noindex, nofollow',
+  'Referrer-Policy': 'no-referrer',
+  'X-Content-Type-Options': 'nosniff',
+  'Content-Security-Policy': "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'",
+};
+const escape = value => String(value ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const first = name => String(name || 'Member').trim().split(/\s+/)[0];
+
+// Only pass explicit public fields through, even if the RPC gains new fields.
+function summary(row) {
+  const members = row.members.map(m => ({ name: first(m.name), balance_paise: Number(m.balance_paise) }));
+  const side = sign => members.map((m,index) => ({index, amount: m.balance_paise * sign}))
+    .filter(m => m.amount > 0).sort((a,b) => b.amount - a.amount);
+  const creditors = side(1), debtors = side(-1), transfers = [];
+  let i = 0, j = 0;
+  while (creditors[i] && debtors[j]) {
+    const to = creditors[i], from = debtors[j];
+    const amount = Math.min(to.amount, from.amount);
+    transfers.push({from: from.index, to: to.index, amount_paise: amount});
+    if (!(to.amount -= amount)) i++;
+    if (!(from.amount -= amount)) j++;
+  }
+  return {
+    trip_name: row.trip_name, emoji: row.emoji, cover: row.cover,
+    start_date: row.start_date, end_date: row.end_date,
+    currency: row.currency, total_paise: Number(row.total_paise), members, transfers,
+    expenses: row.expenses.map(e => ({
+      title: e.title, amount_paise: Number(e.amount_paise), payer_name: first(e.payer_name),
+      date: e.date, time: e.time, category: e.category,
+    })),
+    categories: row.categories.map(c => ({category: c.category, amount_paise: Number(c.amount_paise)})),
+  };
+}
+
+function layout(title, body, token) {
+  const label = escape(title);
+  const description = 'See who paid what and who owes whom on Splitie.';
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>${label}</title><meta property="og:title" content="${label}">
+<meta property="og:type" content="website"><meta property="og:description" content="${description}">
+<meta property="og:image" content="${origin}/icon.png"><meta property="og:url" content="${origin}/t/${token}">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="${label}">
+<meta name="twitter:description" content="${description}"><meta name="twitter:image" content="${origin}/icon.png">
+<link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/trip.css"></head>
+<body><main><nav><a href="/"><img alt="" width="36" height="36" src="/icon.png">Splitie</a><small>View only</small></nav>
+${body}<footer>Only trip members can make changes in Splitie.</footer></main></body></html>`;
+}
+
+function render(data, token) {
+  const formatter = new Intl.NumberFormat('en-IN', {style:'currency',
+    currency: ['INR','USD','GBP','EUR','AED'].includes(data.currency) ? data.currency : 'INR'});
+  const money = n => formatter.format(Math.abs(n) / 100);
+  const date = d => new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  const time = t => {
+    if (!/^\d\d:\d\d$/.test(t)) return '';
+    const h = Number(t.slice(0,2));
+    return ' · ' + (h % 12 || 12) + t.slice(2) + (h >= 12 ? ' PM' : ' AM');
+  };
+  const line = (label, value, detail = '') => `<div class="line"><div>${escape(label)}<span>${escape(detail)}</span></div><strong>${escape(value)}</strong></div>`;
+  const section = (title, rows) => rows.length ? `<section><h2>${title}</h2>${rows.join('')}</section>` : '';
+  const name = i => data.members[i].name;
+  return layout(data.trip_name + ' on Splitie', `
+    <header data-cover="${escape(data.cover)}"><b>${escape(data.emoji)}</b><h1>${escape(data.trip_name)}</h1>
+    <p>${date(data.start_date)} – ${date(data.end_date)} · ${data.members.length} people</p>
+    <span>Total spent</span><strong>${money(data.total_paise)}</strong></header>
+    <aside><a href="splitie://t/${token}">Open in Splitie</a><a href="/">Download app</a></aside>
+    <article><div>
+    ${section('Who owes whom', data.transfers.map(t => line(name(t.from)+' → '+name(t.to),money(t.amount_paise))))}
+    ${section('Balances', data.members.map(m => line(m.name, m.balance_paise ? money(m.balance_paise) : 'Settled',
+      m.balance_paise > 0 ? 'Gets back' : m.balance_paise < 0 ? 'Owes' : '')))}
+    ${section('By category', data.categories.map(c => line(c.category,money(c.amount_paise))))}
+    </div><div>${section('Expenses', data.expenses.map(e => line(e.title, money(e.amount_paise),
+      e.payer_name+' · '+e.category+' · '+date(e.date)+time(e.time)))) || '<section>No expenses yet.</section>'}</div></article>`,token);
+}
+
+export default {
+  async fetch(request, env) {
+    const path = new URL(request.url).pathname;
+    if (path === '/.well-known/apple-app-site-association') {
+      const details = /^[A-Z0-9]{10}$/.test(env.APPLE_TEAM_ID || '') ?
+        [{appID: env.APPLE_TEAM_ID+'.app.splitie.mobile', paths:['/t/*']}] : [];
+      return Response.json({applinks:{apps:[],details}});
+    }
+    if (path === '/.well-known/assetlinks.json') {
+      const fingerprints = (env.ANDROID_SHA256 || '').toUpperCase().split(',').map(s => s.trim())
+        .filter(s => /^([A-F0-9]{2}:){31}[A-F0-9]{2}$/.test(s));
+      return Response.json(fingerprints.length ? [{relation:['delegate_permission/common.handle_all_urls'],
+        target:{namespace:'android_app',package_name:'app.splitie.mobile',sha256_cert_fingerprints:fingerprints}}] : []);
+    }
+    const api = path.startsWith('/api/public/trips/');
+    if (!api && !path.startsWith('/t/')) return env.ASSETS.fetch(request);
+    const token = path.match(/^\/(?:t|api\/public\/trips)\/([a-zA-Z0-9_-]{12,128})\/?$/)?.[1];
+    const html = (body,status) => new Response(body,{status,headers:{...headers,'Content-Type':'text/html; charset=utf-8'}});
+    const error = (code,message) => api ? Response.json({error:message},{status:code,headers}) :
+      html(layout('Splitie',`<section><h1>${message}</h1><p>${code===404?'Ask the host for a new share link.':'Please try again later.'}</p><a href="/">Go to Splitie</a></section>`,''),code);
+    if (!['GET','HEAD'].includes(request.method)) return error(405,'Read only');
+    if (!token) return error(404,'Link expired or invalid');
+    try {
+      const limit = await env.TRIP_LIMIT.limit({key:request.headers.get('CF-Connecting-IP') || 'local'});
+      if (!limit.success) return error(429,'Too many requests');
+      const response = await fetch(env.SUPABASE_URL+'/rest/v1/rpc/get_trip_summary_by_token', {
+        method:'POST', headers:{apikey:env.SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},
+        body: JSON.stringify({p_token:token}), signal:AbortSignal.timeout(8000),
+      });
+      if (!response.ok) return error(503,'Summary temporarily unavailable');
+      const row = await response.json();
+      if (!row) return error(404,'Link expired or invalid');
+      const data = summary(row);
+      return api ? Response.json(data,{headers}) : html(render(data,token),200);
+    } catch {
+      return error(503,'Summary temporarily unavailable');
+    }
+  }
+};

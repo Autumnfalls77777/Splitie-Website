@@ -44,16 +44,16 @@
       <h1>Someone shared a trip with you.</h1>
       <p>Open Splitie to see the full summary — who paid, who owes whom, and what it all came to.</p>
       <a id="open" class="button" href="#">Open in Splitie</a>
-      <a class="button secondary" href="https://play.google.com/store/apps/details?id=app.splitie.mobile">
+      <a class="button secondary" href="https://splitie.xyz/">
         Get the app
       </a>
-      <p class="hint" id="hint">If Splitie is not installed, the button will take you to Google Play.</p>
+      <p class="hint" id="hint">If Splitie is not installed, the button will take you to the Splitie website.</p>
       <footer>Made for good trips.</footer>
     </main>
     <script>
       (function () {
         var store =
-          'https://play.google.com/store/apps/details?id=app.splitie.mobile';
+          'https://splitie.xyz/';
         var path = window.location.pathname.replace(/\/+$/, '');
         var token = path.indexOf('/t/') === 0 ? path.slice(3) : '';
         var open = document.getElementById('open');
@@ -67,7 +67,7 @@
         }
 
         // Android opens the app when it is installed and falls back to the
-        // Play Store listing when it is not.
+        // website when it is not.
         open.setAttribute(
           'href',
           'intent://t/' +

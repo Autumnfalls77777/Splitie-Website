@@ -1,7 +1,14 @@
 {
   "name": "splitie-website",
+  "main": "worker.mjs",
+  "vars": { "ANDROID_SHA256": "D0:ED:30:33:FE:FD:A9:28:99:46:73:B5:94:D7:5B:93:9A:5B:04:9A:02:99:87:30:1A:29:F7:CD:8A:6B:DB:46" },
   "compatibility_date": "2026-11-29",
   "assets": {
-    "directory": "./out"
-  }
+    "directory": "./out",
+    "binding": "ASSETS",
+    "run_worker_first": ["/t/*", "/api/public/trips/*", "/.well-known/*"]
+  },
+  "ratelimits": [
+    { "name": "TRIP_LIMIT", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } }
+  ]
 }
