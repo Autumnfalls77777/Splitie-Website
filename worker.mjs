@@ -27,11 +27,11 @@ function summary(row) {
     trip_name: row.trip_name, emoji: row.emoji, cover: row.cover,
     start_date: row.start_date, end_date: row.end_date,
     currency: row.currency, total_paise: Number(row.total_paise), members, transfers,
-    expenses: row.expenses.map(e => ({
+    expenses: (row.expenses ?? []).map(e => ({
       title: e.title, amount_paise: Number(e.amount_paise), payer_name: first(e.payer_name),
       date: e.date, time: e.time, category: e.category,
     })),
-    categories: row.categories.map(c => ({category: c.category, amount_paise: Number(c.amount_paise)})),
+    categories: (row.categories ?? []).map(c => ({category: c.category, amount_paise: Number(c.amount_paise)})),
   };
 }
 
@@ -39,7 +39,7 @@ function layout(title, body, token) {
   const label = escape(title);
   const description = 'See who paid what and who owes whom on Splitie.';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0F1308"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>${label}</title><meta property="og:title" content="${label}">
 <meta property="og:type" content="website"><meta property="og:description" content="${description}">
 <meta property="og:image" content="${origin}/icon.png"><meta property="og:url" content="${origin}/t/${token}">
@@ -65,16 +65,16 @@ function render(data, token) {
   const name = i => data.members[i].name;
   return layout(data.trip_name + ' on Splitie', `
     <header data-cover="${escape(data.cover)}"><b>${escape(data.emoji)}</b><h1>${escape(data.trip_name)}</h1>
-    <p>${date(data.start_date)} – ${date(data.end_date)} · ${data.members.length} people</p>
+    <p>${date(data.start_date)} to ${date(data.end_date)} · ${data.members.length} people</p>
     <span>Total spent</span><strong>${money(data.total_paise)}</strong></header>
-    <aside><a href="splitie://t/${token}">Open in Splitie</a><a href="/">Download app</a></aside>
+    <aside><a href="splitie://t/${token}">Open in Splitie</a><a href="https://www.splitie.xyz">Get the app</a></aside>
     <article><div>
     ${section('Who owes whom', data.transfers.map(t => line(name(t.from)+' → '+name(t.to),money(t.amount_paise))))}
     ${section('Balances', data.members.map(m => line(m.name, m.balance_paise ? money(m.balance_paise) : 'Settled',
       m.balance_paise > 0 ? 'Gets back' : m.balance_paise < 0 ? 'Owes' : '')))}
     ${section('By category', data.categories.map(c => line(c.category,money(c.amount_paise))))}
     </div><div>${section('Expenses', data.expenses.map(e => line(e.title, money(e.amount_paise),
-      e.payer_name+' · '+e.category+' · '+date(e.date)+time(e.time)))) || '<section>No expenses yet.</section>'}</div></article>`,token);
+      e.payer_name+' · '+e.category+' · '+date(e.date)+time(e.time)))) || (data.total_paise ? '' : '<section>No expenses yet.</section>')}</div></article>`,token);
 }
 
 export default {
@@ -91,12 +91,13 @@ export default {
       return Response.json(fingerprints.length ? [{relation:['delegate_permission/common.handle_all_urls'],
         target:{namespace:'android_app',package_name:'app.splitie.mobile',sha256_cert_fingerprints:fingerprints}}] : []);
     }
+    // Keep the token in the original URL. Redirecting to /open/ loses it.
     const api = path.startsWith('/api/public/trips/');
     if (!api && !path.startsWith('/t/')) return env.ASSETS.fetch(request);
     const token = path.match(/^\/(?:t|api\/public\/trips)\/([a-zA-Z0-9_-]{12,128})\/?$/)?.[1];
     const html = (body,status) => new Response(body,{status,headers:{...headers,'Content-Type':'text/html; charset=utf-8'}});
     const error = (code,message) => api ? Response.json({error:message},{status:code,headers}) :
-      html(layout('Splitie',`<section><h1>${message}</h1><p>${code===404?'Ask the host for a new share link.':'Please try again later.'}</p><a href="/">Go to Splitie</a></section>`,''),code);
+      html(layout('Splitie',`<section><h1>${message}</h1><p>${code===404?'Ask the host for a new share link.':'Please try again later.'}</p><a href="https://www.splitie.xyz">Get the app</a></section>`,''),code);
     if (!['GET','HEAD'].includes(request.method)) return error(405,'Read only');
     if (!token) return error(404,'Link expired or invalid');
     try {

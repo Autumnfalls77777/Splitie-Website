@@ -48,3 +48,17 @@ test('serves both app associations as JSON without redirects',async()=>{
   const apple=await call('/.well-known/apple-app-site-association',{APPLE_TEAM_ID:'1234567890'});
   assert.equal((await apple.json()).applinks.details[0].appID,'1234567890.app.splitie.mobile');
 });
+
+test('older trip links render on the original URL without detailed expense fields', async t => {
+  const legacy = {...row, expenses:undefined, categories:undefined, cover:undefined};
+  t.mock.method(globalThis,'fetch',async()=>Response.json(legacy));
+  const res = await call('/t/'+token+'/');
+  assert.equal(res.status,200);
+  assert.equal(res.headers.get('Location'), null);
+  const html = await res.text();
+  assert.match(html,/Who owes whom/);
+  assert.match(html,/href="https:\/\/www\.splitie\.xyz">Get the app/);
+  assert.match(html,/content="#0F1308"/);
+  assert.ok(html.includes('splitie://t/' + token));
+  assert.doesNotMatch(html,/No expenses yet|play\.google|—|–|\/open\//);
+});
