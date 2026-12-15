@@ -55,12 +55,11 @@ export function Nav() {
             href={APK_URL}
             download="splitie.apk"
             className="btn btn-primary btn-sm"
-            title="Download the Splitie APK"
-            aria-label="Download the Splitie APK"
+            title="Download"
+            aria-label="Download"
           >
             <Icon name="download" size={16} />
-            <span className="sm:hidden">APK</span>
-            <span className="hidden sm:inline">Download APK</span>
+            Download
           </a>
 
           <button

@@ -20,6 +20,17 @@ export type UpdateEntry = {
 
 export const updates: UpdateEntry[] = [
   {
+    version: '1.0.1',
+    date: '2026-12-15',
+    title: 'A clearer view of who owes whom',
+    notes: [
+      'See your largest balances first. Tap a name to see which expenses and payments make up the total.',
+      'Send a reminder or record a partial payment when someone pays you back.',
+      'Hear different sounds for new expenses, payment requests, invites, trip activity and reminders.',
+    ],
+    type: 'apk',
+  },
+  {
     version: '1.0.0',
     date: '2026-11-11',
     title: 'Initial release',

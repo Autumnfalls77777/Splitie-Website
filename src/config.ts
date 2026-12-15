@@ -11,7 +11,7 @@ export const APK_URL =
   'https://github.com/Autumnfalls77777/Splitie-Website/releases/latest/download/splitie.apk';
 
 /** SHA-256 of the exact APK served at APK_URL. Lowercase hex, 64 characters. */
-export const SHA256 = '2a83f521fbada153bd545add6ad3faba4d9f463e259b81e8a35d10b3a05daab9';
+export const SHA256 = '8e496ef51f896d79e43d4332c931c437339c3f9594bb15a4479978f1012c2574';
 
 /** Public releases page for the site repo (the app repo itself is private). */
 export const GITHUB_URL = 'https://github.com/Autumnfalls77777/Splitie-Website';

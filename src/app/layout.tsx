@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 
 import './globals.css';
 
-const title = 'Splitie — Split the bill. Keep the memories.';
+const title = 'Splitie · Split the bill. Keep the memories.';
 const description =
   'A free Android app for shared trips. Split expenses, see who owes whom, and settle directly.';
 

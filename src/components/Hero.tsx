@@ -24,10 +24,10 @@ export function Hero() {
                 href={APK_URL}
                 download="splitie.apk"
                 className="btn btn-primary"
-                title="Download the Splitie APK"
+                title="Download"
               >
                 <Icon name="download" size={17} />
-                Download APK
+                Download
               </a>
               <a href="#features" className="hero-link">
                 See how it works

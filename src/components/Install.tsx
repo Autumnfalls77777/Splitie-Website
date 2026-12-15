@@ -41,10 +41,10 @@ export function Install() {
             href={APK_URL}
             download="splitie.apk"
             className="btn btn-primary"
-            title="Download the Splitie APK"
+            title="Download"
           >
             <Icon name="download" size={17} />
-            Download APK
+            Download
           </a>
         </div>
 
