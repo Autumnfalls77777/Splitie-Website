@@ -1,39 +1,61 @@
-# Splitie website
+<p align="center">
+  <img src="public/icon.png" width="88" height="88" alt="Splitie app icon">
+</p>
 
-Next.js exports the marketing site into `out/`. A Cloudflare Worker serves trip summaries and verified app associations. Deploy the Worker and assets together on splitie.xyz.
+# Splitie
 
-## Android releases
+**Split the bill. Keep the memories.**
 
-Publish a stable GitHub release with a tag such as `v1.0.2` and an asset named `splitie.apk`.
-Run the website build and deploy the resulting static site after publication. Each build
-reads the latest release from GitHub and pins all download buttons to the same tag as
-the displayed version and SHA-256. Publishing a release alone does not rebuild the site.
-If GitHub is unreachable or the asset or digest is missing, the build stops. Fix the
-release or retry the build. Optional notes in `src/updates.ts` only affect the changelog.
+Splitie is a free Android app for sharing expenses with friends. Add the train tickets you booked, the dinner someone else paid for and the cab only three of you took. Splitie shows what each person owes and lets you tap any balance to see how it adds up.
 
-## Configure and deploy
+**[Download Splitie for Android](https://github.com/Autumnfalls77777/Splitie-Website/releases/latest/download/splitie.apk)** · [Latest version and release notes](https://github.com/Autumnfalls77777/Splitie-Website/releases/latest) · [Visit Splitie](https://www.splitie.xyz)
 
-1. Apply Splitie's Supabase migrations through 20261219000000. Set Worker secrets `SUPABASE_URL` (no trailing slash) and `SUPABASE_PUBLISHABLE_KEY` using `npx wrangler secret put NAME`. Use the public client key only. For local Wrangler development, put these in ignored `.dev.vars`.
-2. Set `APPLE_TEAM_ID` to the signing team's ten-character ID. Until configured the Apple association has no destinations. The Android certificate in wrangler.jsonc came from the signed APK with SHA-256 starting 2a83f521. When rotating keys, list certificate fingerprints separated by commas. Only include trusted release keys on production.
-3. Run `npm ci`, `node --test worker.test.mjs release.test.mjs`, `npm run build` and `npx wrangler dev`. Test a real enabled token, a revoked token and a signed-out browser. Deploy with `npx wrangler deploy`. Confirm DNS routes splitie.xyz to this Worker including /.well-known, /api/public/trips and /t.
-4. Check both association URLs return JSON with status 200 over HTTPS without redirects. Rebuild the native app after changing associations.
+## Get started on Android
 
-## Sharing
+1. Download `splitie.apk` on your phone using the link above. The APK is the Android installation file.
+2. Open it from **Downloads**. If Android asks for permission to install apps from this source, allow it only for the browser or file manager you used. You can switch that permission off again after installation.
+3. Tap **Install**, open Splitie and sign in with Google or email.
+4. Create a trip and invite your friends, or enter a join code from the host.
 
-GET /api/public/trips/{token} returns a sanitized summary. Transfer indices refer to the returned members array. GET /t/{token} renders the same data with Open Graph metadata. Both use the public read-only RPC without forwarding session cookies, and share a per-IP limit of 60 requests per minute per Cloudflare location. Responses use no-store so revoked links fail on subsequent requests. Messaging services may independently cache previews.
+Keep [Google Play Protect](https://support.google.com/googleplay/answer/2812853) on. If it flags the file as harmful, stop the installation and [contact support](https://www.splitie.xyz/#support).
 
-The Get the app button opens https://www.splitie.xyz. Keep /t/* on the Worker and remove redirects to /open/ from any other routing layer. There is no store listing. Never put real share URLs in public issue reports or fixtures.
+**Already using Splitie?** Open **Settings → Check for updates**. If an update needs a new APK, download it from the link above and install it over your existing copy.
 
-## Deploy from the nested app checkout
+## Split your first expense
 
-Run these commands from the website repository when the app's eas.json is two directories above it. The pipe passes only the two public client values to Wrangler. Never substitute a service role key.
+Say you paid ₹900 for a cab shared by three people. Choose **Add expense**, enter ₹900, select yourself as the payer and include just the three riders. With an equal split, your share is ₹300 and the other two riders each owe you ₹300.
 
-```bash
-npx wrangler login
-npm ci
-npm run build
-node -e 'const e=require("../../eas.json").build["release-apk"].env; const key=e.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY; if (!key.startsWith("sb_publishable_")) throw Error("Expected a publishable key"); console.log(JSON.stringify({SUPABASE_URL:new URL(e.EXPO_PUBLIC_SUPABASE_URL).origin,SUPABASE_PUBLISHABLE_KEY:key}))' | npx wrangler secret bulk
-npx wrangler deploy
-```
+- **Uneven split?** Enter exact amounts, percentages or shares.
+- **Checking a balance?** Tap a name under **Your balances** to see the expenses and payments behind the total.
+- **Settling up?** Send a reminder or pay through your payment app. The person receiving the money should check that it arrived before tapping **Mark paid**. Splitie records that confirmation and cannot verify a bank transfer.
 
-An invalid trip URL should return a 404 page with no Location header. An active URL stays on /t/{token} and serves HTML, even without JavaScript. Older summaries render balances until the expense detail migration is applied. The /open/ page cannot recover a token already lost by a redirect.
+## Privacy and security
+
+- **Your account.** Splitie uses secure storage on Android for your sign-in session. A local copy of trip data lets you review expenses offline. Account and trip data also sync through Supabase.
+- **Your group.** Share the join code only with people you want in the trip. To let someone look without joining, send a read-only summary link. Anyone with that link can see the summary, including names and balances, so keep it out of public posts.
+- **Your payments.** Check the recipient and amount in your payment app. Never enter a banking PIN or one-time code in Splitie or send one to support.
+
+Read the [privacy summary](https://www.splitie.xyz/#privacy) for details about analytics and crash reports. The full policy is in **Settings → Info → Privacy Policy**.
+
+<details>
+<summary><strong>How can I verify my download?</strong></summary>
+
+Open the [GitHub release](https://github.com/Autumnfalls77777/Splitie-Website/releases) for the version you downloaded. Under **Assets**, find the SHA-256 digest for `splitie.apk`. A different version will usually have a different digest.
+
+On a computer, open a terminal in the folder containing the downloaded file and run the command for your system.
+
+| System | Command |
+| --- | --- |
+| Windows PowerShell | `Get-FileHash .\splitie.apk -Algorithm SHA256` |
+| macOS | `shasum -a 256 splitie.apk` |
+| Linux | `sha256sum splitie.apk` |
+
+Compare all 64 characters with the value after `sha256:` on GitHub. Capitalization doesn't matter. **If the values differ, do not install the file.** Download a fresh copy from the official release.
+
+A match confirms the file is identical to the published download. It cannot guarantee that an app is safe.
+
+</details>
+
+## Need help?
+
+[Contact support](https://www.splitie.xyz/#support) or [report a bug](https://github.com/Autumnfalls77777/Splitie-Website/issues/new). Include your Android version, Splitie version and what happened. GitHub issues are public, so hide names, email addresses, join codes, trip links and payment details in screenshots.
