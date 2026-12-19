@@ -69,15 +69,46 @@ test('old net-only summaries never invent a lender',async t=>{
   assert.deepEqual(data.direct_transfers,[]);
 });
 
-test('downloads always redirect to the latest GitHub APK without caching', async () => {
+test('downloads stream only the latest GitHub APK as an attachment', async t => {
   const target = 'https://github.com/Autumnfalls77777/Splitie-Website/releases/latest/download/splitie.apk';
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    assert.equal(url, target);
+    assert.equal(options.redirect, 'follow');
+    assert.equal(options.cache, 'no-store');
+    return new Response('PK', { headers: { 'Content-Type': 'application/octet-stream' } });
+  });
   for (const path of ['/download', '/download/', '/download?version=1.0.1']) {
     const response = await worker.fetch(new Request('https://www.splitie.xyz' + path), env);
-    assert.equal(response.status, 302);
-    assert.equal(response.headers.get('location'), target);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-disposition'), 'attachment; filename="splitie.apk"');
+    assert.equal(await response.text(), 'PK');
     assert.match(response.headers.get('cache-control'), /no-store/);
   }
   const { redirects } = JSON.parse(readFileSync('vercel.json'));
   assert.deepEqual(redirects.find(r => r.source === '/download'),
     { source: '/download', destination: target, permanent: false });
+});
+
+test('download supports partial transfers without forwarding credentials', async t => {
+  t.mock.method(globalThis, 'fetch', async (_, { headers }) => {
+    assert.equal(headers.get('Range'), 'bytes=0-1');
+    assert.equal(headers.get('Cookie'), null);
+    assert.equal(headers.get('Authorization'), null);
+    return new Response('PK', { status: 206, headers: {
+      'Content-Type': 'application/vnd.android.package-archive', 'Content-Range': 'bytes 0-1/100',
+    } });
+  });
+  const response = await worker.fetch(new Request('https://splitie.xyz/download', {
+    headers: { Range: 'bytes=0-1', Cookie: 'private', Authorization: 'private' },
+  }), env);
+  assert.equal(response.status, 206);
+  assert.equal(response.headers.get('Content-Range'), 'bytes 0-1/100');
+  assert.equal(await response.text(), 'PK');
+});
+
+test('download never serves an error page as an APK', async t => {
+  t.mock.method(globalThis, 'fetch', async () => new Response('<html>error</html>'));
+  const response = await call('/download');
+  assert.equal(response.status, 503);
+  assert.equal(response.headers.has('Content-Disposition'), false);
 });

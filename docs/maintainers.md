@@ -5,7 +5,7 @@ Next.js exports the marketing site into `out/`. A Cloudflare Worker serves trip 
 ## Android releases
 
 Publish a stable GitHub release with a tag such as `v1.0.2` and an asset named `splitie.apk`.
-All download buttons use /download, which redirects to GitHub’s latest release asset
+All download buttons use /download, which streams GitHub’s latest release asset via the Cloudflare Worker
 on every request. A missing APK breaks the download without falling back to older releases.
 Rebuild and deploy after publication to refresh the static changelog and version metadata.
 If GitHub is unreachable or the asset or digest is missing, the build stops. Fix the

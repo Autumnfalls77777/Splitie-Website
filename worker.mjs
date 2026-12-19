@@ -71,14 +71,55 @@ function render(data, token) {
       e.payer_name+' · '+e.category+' · '+date(e.date)+time(e.time)))) || (data.total_paise ? '' : '<section>No expenses yet.</section>')}</div></article>`,token);
 }
 
+const latestApk = 'https://github.com/Autumnfalls77777/Splitie-Website/releases/latest/download/splitie.apk';
+
+async function download(request) {
+  if (!['GET', 'HEAD'].includes(request.method)) {
+    return new Response(null, { status: 405, headers: { ...headers, Allow: 'GET, HEAD' } });
+  }
+  // Follow GitHub's signed asset redirect here. Never forward cookies or credentials.
+  const upstream = new Headers({ 'Accept-Encoding': 'identity', 'User-Agent': 'Splitie-Download' });
+  for (const key of ['Range', 'If-Range']) {
+    if (request.headers.has(key)) upstream.set(key, request.headers.get(key));
+  }
+  const controller = new AbortController();
+  // Limit the wait for headers, leaving slow transfers free to finish.
+  const timer = setTimeout(() => controller.abort(), 15000);
+  try {
+    const file = await fetch(latestApk, {
+      method: request.method, headers: upstream, redirect: 'follow',
+      cache: 'no-store', signal: controller.signal,
+    });
+    if (file.status === 416) {
+      const range = file.headers.get('Content-Range');
+      return new Response(null, { status: 416, headers: range ? { ...headers, 'Content-Range': range } : headers });
+    }
+    const type = file.headers.get('Content-Type')?.split(';')[0].trim().toLowerCase();
+    if (![200, 206].includes(file.status) ||
+        !['application/octet-stream', 'application/vnd.android.package-archive', 'application/zip'].includes(type)) {
+      await file.body?.cancel();
+      throw new Error('APK unavailable');
+    }
+    const result = new Headers(headers);
+    result.set('Content-Type', 'application/vnd.android.package-archive');
+    result.set('Content-Disposition', 'attachment; filename="splitie.apk"');
+    for (const key of ['Content-Length', 'Content-Range', 'Accept-Ranges', 'ETag', 'Last-Modified']) {
+      if (file.headers.has(key)) result.set(key, file.headers.get(key));
+    }
+    return new Response(request.method === 'HEAD' ? null : file.body, { status: file.status, headers: result });
+  } catch {
+    return new Response('Splitie could not reach the latest APK. Please retry or download directly from ' + latestApk,
+      { status: 503, headers: { ...headers, 'Retry-After': '15', 'Content-Type': 'text/plain; charset=utf-8' } });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
     if (path === '/download' || path === '/download/') {
-      return new Response(null, {
-        status: 302,
-        headers: { ...headers, Location: 'https://github.com/Autumnfalls77777/Splitie-Website/releases/latest/download/splitie.apk' },
-      });
+      return download(request);
     }
     if (path === '/.well-known/apple-app-site-association') {
       const details = /^[A-Z0-9]{10}$/.test(env.APPLE_TEAM_ID || '') ?
