@@ -68,3 +68,16 @@ test('old net-only summaries never invent a lender',async t=>{
   const data = await (await call('/api/public/trips/'+token)).json();
   assert.deepEqual(data.direct_transfers,[]);
 });
+
+test('downloads always redirect to the latest GitHub APK without caching', async () => {
+  const target = 'https://github.com/Autumnfalls77777/Splitie-Website/releases/latest/download/splitie.apk';
+  for (const path of ['/download', '/download/', '/download?version=1.0.1']) {
+    const response = await worker.fetch(new Request('https://www.splitie.xyz' + path), env);
+    assert.equal(response.status, 302);
+    assert.equal(response.headers.get('location'), target);
+    assert.match(response.headers.get('cache-control'), /no-store/);
+  }
+  const { redirects } = JSON.parse(readFileSync('vercel.json'));
+  assert.deepEqual(redirects.find(r => r.source === '/download'),
+    { source: '/download', destination: target, permanent: false });
+});

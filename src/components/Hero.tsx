@@ -1,4 +1,4 @@
-import { APK_URL, APK_VERSION } from '@/config';
+import { APK_URL } from '@/config';
 import { Icon } from './Icons';
 import { PhoneMockup } from './PhoneMockup';
 import { PhoneTilt } from './PhoneTilt';
@@ -21,7 +21,6 @@ export function Hero() {
             <div className="hero-actions">
               <a
                 href={APK_URL}
-                download="splitie.apk"
                 className="btn btn-primary"
                 title="Download"
               >
@@ -35,7 +34,7 @@ export function Hero() {
             </div>
 
             <p className="hero-status">
-              v{APK_VERSION} · Android 7.0+ · Direct APK, no Play Store needed.
+              Latest release · Android 7.0+ · Direct APK, no Play Store needed.
             </p>
           </div>
         </div>

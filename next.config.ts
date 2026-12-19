@@ -7,8 +7,6 @@ export default async function nextConfig(): Promise<NextConfig> {
   const release = await getLatestRelease();
   return {
     env: {
-      SPLITIE_APK_URL: release.apkUrl,
-      SPLITIE_SHA256: release.sha256,
       SPLITIE_APK_VERSION: release.version,
       SPLITIE_APK_DATE: release.date,
     },

@@ -1,4 +1,4 @@
-import { APK_URL, APK_VERSION, RELEASES_URL, SHA256 } from '@/config';
+import { APK_URL, RELEASES_URL } from '@/config';
 import { CopyButton } from './CopyButton';
 import { Icon } from './Icons';
 
@@ -32,13 +32,12 @@ export function Install() {
               {' '}Android.
             </h2>
             <p className="install-lede">
-              Splitie v{APK_VERSION} · Android 7.0 or newer.
+              Splitie Android 7.0 or newer.
             </p>
           </div>
 
           <a
             href={APK_URL}
-            download="splitie.apk"
             className="btn btn-primary"
             title="Download"
           >
@@ -67,14 +66,9 @@ export function Install() {
             </summary>
             <div className="install-detail-body">
               <p>
-                Every release is published with its SHA-256 fingerprint. Compare it with the file
-                you downloaded before installing.
+                Compare the hash you calculate below with the SHA-256 digest beside splitie.apk under
+                Assets on the <a className="underline" href={`${RELEASES_URL}/latest`}>latest GitHub release</a>.
               </p>
-
-              <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:items-start">
-                <code className="code-box code-box-dark flex-1">{SHA256}</code>
-                <CopyButton value={SHA256} label="Copy hash" className="btn-on-dark" />
-              </div>
 
               <div className="mt-5 grid gap-3">
                 <div>

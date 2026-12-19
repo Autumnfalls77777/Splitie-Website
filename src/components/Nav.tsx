@@ -53,7 +53,6 @@ export function Nav() {
         <div className="flex items-center gap-2">
           <a
             href={APK_URL}
-            download="splitie.apk"
             className="btn btn-primary btn-sm"
             title="Download"
             aria-label="Download"

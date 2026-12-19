@@ -74,6 +74,12 @@ function render(data, token) {
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname;
+    if (path === '/download' || path === '/download/') {
+      return new Response(null, {
+        status: 302,
+        headers: { ...headers, Location: 'https://github.com/Autumnfalls77777/Splitie-Website/releases/latest/download/splitie.apk' },
+      });
+    }
     if (path === '/.well-known/apple-app-site-association') {
       const details = /^[A-Z0-9]{10}$/.test(env.APPLE_TEAM_ID || '') ?
         [{appID: env.APPLE_TEAM_ID+'.app.splitie.mobile', paths:['/t/*']}] : [];

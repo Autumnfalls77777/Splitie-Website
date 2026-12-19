@@ -1,8 +1,6 @@
 export { GITHUB_URL, RELEASES_URL } from '../release';
 
-// The website build resolves these public values together from one GitHub release.
-export const APK_URL = process.env.SPLITIE_APK_URL!;
-export const SHA256 = process.env.SPLITIE_SHA256!;
+export const APK_URL = '/download';
 export const APK_VERSION = process.env.SPLITIE_APK_VERSION!;
 export const APK_DATE = process.env.SPLITIE_APK_DATE!;
 
