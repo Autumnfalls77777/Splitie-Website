@@ -50,7 +50,9 @@ function UpdateRow({ entry }: { entry: UpdateEntry }) {
 
 export function UpdatesSection() {
   const latest = updates.find(entry => entry.version === APK_VERSION);
-  const older = updates.filter(entry => entry !== latest);
+  const older = updates.filter(entry =>
+    entry.version.localeCompare(APK_VERSION, 'en', { numeric: true }) < 0
+  );
 
   return (
     <section id="updates" className="updates-section">

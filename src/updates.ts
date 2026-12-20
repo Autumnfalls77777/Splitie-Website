@@ -13,6 +13,27 @@ export type UpdateEntry = {
 
 export const updates: UpdateEntry[] = [
   {
+    version: '1.0.3',
+    date: '2026-12-20',
+    title: 'Invite friends with a link',
+    notes: [
+      'Share a trip invitation link. Friends can sign in, preview the trip and decide whether to join.',
+      'Generate a new trip code to revoke earlier invitation links.',
+      'Retry a failed security check during sign-in or signup.',
+      'Choose whether to share usage analytics in Settings.',
+    ],
+    type: 'apk',
+  },
+  {
+    version: '1.0.2',
+    date: '2026-12-19',
+    title: 'See what makes up each balance',
+    notes: [
+      'Check who owes whom and see an itemized breakdown of expenses for each person.',
+    ],
+    type: 'apk',
+  },
+  {
     version: '1.0.1',
     date: '2026-12-15',
     title: 'A clearer view of who owes whom',
