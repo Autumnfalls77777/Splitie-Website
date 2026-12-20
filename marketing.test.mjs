@@ -99,3 +99,11 @@ test('search and AI attribution survives consent storage and respects campaign p
   assert.equal(touch('','https://google.com.invalid').source,'unknown');
   assert.equal(touch('','').source,'direct');
 });
+
+test('summary referrals stay separate from invitations', () => {
+  const visit = touch('?utm_source=trip_share&utm_medium=referral&utm_campaign=trip_summaries&utm_content=button', '');
+  assert.equal(visit.campaign, 'trip_summaries');
+  assert.equal(visit.origin, 'utm');
+  assert.equal(visit.source, 'trip_share');
+  assert.equal(visit.content, 'button');
+});

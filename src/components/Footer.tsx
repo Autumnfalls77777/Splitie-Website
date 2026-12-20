@@ -56,23 +56,23 @@ export function Footer() {
             <section id="privacy" className="scroll-mt-24">
               <h3>Privacy</h3>
               <p>
-                Account details, trips, expenses and push tokens are stored in Supabase. PostHog
-                measures optional product usage and marketing sources. Sentry records
-                crashes. No precise location, contacts, SMS, bank, card or UPI data. Email us for a
-                copy or deletion. Not for under-18s. The full policy is in the app.
+                Supabase stores your account, discovery response and expense records. Cloudflare
+                helps prevent abuse. PostHog measures optional usage and Sentry reports crashes.
+                Anyone with a shared summary link can see trip details.
               </p>
-              <p className="legal-meta">Last updated 3 November 2026.</p>
+              <a className="underline" href="/privacy/">Read the Privacy Policy</a>
+              <p className="legal-meta">Last updated 20 December 2026.</p>
             </section>
 
             <section id="terms" className="scroll-mt-24">
               <h3>Terms</h3>
               <p>
-                Splitie keeps records; it does not move money or verify payments. You must be 18+,
-                keep your login safe, and share join codes only with people you trust. Balances are
-                a convenience, not proof of debt. Provided as-is. Indian law; courts at Gwalior. The
-                full terms are in the app.
+                You must be 18 or older. Splitie records expenses and settlements. Payments
+                happen outside the app. Share codes and links carefully. Deleting your account
+                removes trips you host for everyone.
               </p>
-              <p className="legal-meta">Last updated 3 November 2026.</p>
+              <a className="underline" href="/terms/">Read the Terms of Service</a>
+              <p className="legal-meta">Last updated 20 December 2026.</p>
             </section>
           </div>
         </div>

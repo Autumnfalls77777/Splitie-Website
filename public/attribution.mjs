@@ -3,7 +3,7 @@ export const fields = ['source','medium','campaign','content','term'];
 const catalog = {
   source: 'instagram linkedin reddit youtube whatsapp telegram facebook twitter x chatgpt gemini claude copilot perplexity google bing brave duckduckgo google_search trip_share newsletter college friend_family direct unknown',
   medium: 'social referral ai_referral organic search paid paid_social email cpc qr direct unknown',
-  campaign: 'launch organic_invites beta campus creators summer winter friends newsletter brand awareness retargeting travel',
+  campaign: 'launch organic_invites trip_summaries beta campus creators summer winter friends newsletter brand awareness retargeting travel',
   content: 'bio story stories reel reels post video description profile banner button link dm comment feed qr ad carousel',
   term: 'expenses trip split split_bill split_bills bill_splitting expense_sharing group_travel travel friends roommates splitie',
 };

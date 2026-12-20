@@ -58,7 +58,7 @@ test('older trip links render on the original URL without detailed expense field
   assert.equal(res.headers.get('Location'), null);
   const html = await res.text();
   assert.match(html,/Who owes whom/);
-  assert.match(html,/href="https:\/\/splitie\.xyz\/">Get the app/);
+  assert.ok(html.includes('href="https://splitie.xyz/?utm_source=trip_share&amp;utm_medium=referral&amp;utm_campaign=trip_summaries&amp;utm_content=button">Get the app'));
   assert.match(html,/content="#0F1308"/);
   assert.ok(html.includes('splitie://t/' + token));
   assert.doesNotMatch(html,/No expenses yet|play\.google|—|–|\/open\//);
@@ -118,5 +118,20 @@ test('canonical homepage redirects keep campaign parameters',async()=>{
     const response=await worker.fetch(new Request(url+'?utm_source=bing'),env);
     assert.equal(response.status,308);
     assert.equal(response.headers.get('location'),'https://splitie.xyz/?utm_source=bing');
+  }
+});
+
+test('legal links resolve to the full static documents without redirect loops',async()=>{
+  for (const [route,alias] of [['terms','tos'],['privacy','privacy-policy']]) {
+    for (const path of [route,alias,alias+'/',route+'/index.html']) {
+      const res=await worker.fetch(new Request('https://splitie.xyz/'+path+'?ref=mail'),env);
+      assert.equal(res.status,308);
+      assert.equal(res.headers.get('location'),'https://splitie.xyz/'+route+'/?ref=mail');
+    }
+    const result=await worker.fetch(new Request('https://splitie.xyz/'+route+'/'),{
+      ASSETS:{fetch:()=>new Response(readFileSync('public/'+route+'/index.html'))},
+    });
+    assert.equal(result.status,200);
+    assert.match(await result.text(),/notify registered users/);
   }
 });

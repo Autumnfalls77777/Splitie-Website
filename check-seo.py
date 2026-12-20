@@ -9,7 +9,7 @@ from xml.etree import ElementTree
 root = Path('out')
 home = 'https://splitie.xyz/'
 urls = ElementTree.parse(root / 'sitemap.xml').findall('{*}url/{*}loc')
-assert [url.text for url in urls] == [home]
+assert [url.text for url in urls] == [home, home + "privacy/", home + "terms/"]
 rules = RobotFileParser()
 rules.parse((root / 'robots.txt').read_text().splitlines())
 assert rules.site_maps() == [home + 'sitemap.xml']
@@ -32,6 +32,11 @@ class Page(HTMLParser):
                 and all(a.get(k) == v for k, v in filters.items())]
 
 
+for path in ['privacy', 'terms']:
+    legal = Page(root / path / 'index.html')
+    assert legal.values('link', 'href', rel='canonical') == [home + path + '/']
+    assert 'we will notify registered users' in (root / path / 'index.html').read_text()
+    assert len(legal.values('h1', 'id')) == 1
 page = Page(root / 'index.html')
 assert len(page.values('h1', 'id')) == 1
 assert page.values('link', 'href', rel='canonical') == [home]

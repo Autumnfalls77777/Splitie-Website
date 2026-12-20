@@ -62,7 +62,7 @@ function render(data, token) {
     <header data-cover="${escape(data.cover)}"><b>${escape(data.emoji)}</b><h1>${escape(data.trip_name)}</h1>
     <p>${date(data.start_date)} to ${date(data.end_date)} · ${data.members.length} people</p>
     <span>Total spent</span><strong>${money(data.total_paise)}</strong></header>
-    <aside><a href="splitie://t/${token}">Open in Splitie</a><a href="https://splitie.xyz/">Get the app</a></aside>
+    <aside><a href="splitie://t/${token}">Open in Splitie</a><a href="https://splitie.xyz/?utm_source=trip_share&amp;utm_medium=referral&amp;utm_campaign=trip_summaries&amp;utm_content=button">Get the app</a></aside>
     <article><div>
     ${section('Who owes whom', data.direct_transfers.map(t => line(name(t.from)+' → '+name(t.to),money(t.amount_paise))))}
     ${section('Net balances', data.members.map(m => line(m.name, m.balance_paise ? money(m.balance_paise) : 'Even',
@@ -135,6 +135,11 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
+    const legal = /^\/(terms|tos|privacy|privacy-policy)(?:\/index\.html|\/)?$/.exec(path);
+    if (legal) {
+      const target = legal[1].startsWith('privacy') ? '/privacy/' : '/terms/';
+      if (path !== target) return Response.redirect(url.origin + target + url.search, 308);
+    }
     if (['splitie.xyz', 'www.splitie.xyz'].includes(url.hostname) &&
         ['/', '/index.html'].includes(path) && (url.origin !== origin || path !== '/')) {
       return Response.redirect(origin + '/' + url.search, 308);
