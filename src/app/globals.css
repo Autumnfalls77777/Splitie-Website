@@ -798,7 +798,7 @@
   font-weight: 700;
   letter-spacing: 0.13em;
   text-transform: uppercase;
-  color: rgb(20 24 15 / 0.42);
+  color: rgb(20 24 15 / 0.68);
 }
 
 .receipt-hint svg {
@@ -1607,6 +1607,10 @@
   overflow: hidden;
   border-top: 1px solid var(--line);
   background: var(--surface-alt);
+}
+
+.footer-wordmark::before {
+  content: 'splitie.';
 }
 
 .footer-wordmark {

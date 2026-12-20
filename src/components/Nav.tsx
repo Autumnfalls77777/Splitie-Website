@@ -10,6 +10,7 @@ const links = [
   { href: '#features', label: 'The app' },
   { href: '#install', label: 'Install' },
   { href: '#updates', label: "What's new" },
+  { href: '#faq', label: 'FAQ' },
   { href: '#support', label: 'Support' },
 ];
 

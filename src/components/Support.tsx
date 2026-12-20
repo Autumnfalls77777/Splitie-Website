@@ -1,11 +1,11 @@
-import { GITHUB_URL, SUPPORT_EMAIL, SUPPORT_HOURS, SUPPORT_PHONE } from '@/config';
+import { GITHUB_URL, CONTACT_EMAIL as SUPPORT_EMAIL } from '@/config';
 import { Icon } from './Icons';
 
 const quickLinks = [
   {
     href: '#install',
     label: 'Install Splitie',
-    body: 'Download the APK and get past the Android install warning.',
+    body: 'Verify the APK and follow the Android installation steps.',
   },
   {
     href: '#updates',
@@ -68,17 +68,6 @@ export function Support() {
             <Icon name="mail" size={17} />
             {SUPPORT_EMAIL}
           </a>
-
-          <dl className="support-meta">
-            <div>
-              <dt>Phone</dt>
-              <dd>{SUPPORT_PHONE}</dd>
-            </div>
-            <div>
-              <dt>Hours</dt>
-              <dd>{SUPPORT_HOURS}</dd>
-            </div>
-          </dl>
 
           <div className="support-actions">
             <a className="btn btn-ink" href={`mailto:${SUPPORT_EMAIL}`}>

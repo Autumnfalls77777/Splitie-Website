@@ -58,7 +58,7 @@ test('older trip links render on the original URL without detailed expense field
   assert.equal(res.headers.get('Location'), null);
   const html = await res.text();
   assert.match(html,/Who owes whom/);
-  assert.match(html,/href="https:\/\/www\.splitie\.xyz">Get the app/);
+  assert.match(html,/href="https:\/\/splitie\.xyz\/">Get the app/);
   assert.match(html,/content="#0F1308"/);
   assert.ok(html.includes('splitie://t/' + token));
   assert.doesNotMatch(html,/No expenses yet|play\.google|—|–|\/open\//);
@@ -111,4 +111,12 @@ test('download never serves an error page as an APK', async t => {
   const response = await call('/download');
   assert.equal(response.status, 503);
   assert.equal(response.headers.has('Content-Disposition'), false);
+});
+
+test('canonical homepage redirects keep campaign parameters',async()=>{
+  for (const url of ['http://splitie.xyz/', 'https://www.splitie.xyz/', 'https://splitie.xyz/index.html']) {
+    const response=await worker.fetch(new Request(url+'?utm_source=bing'),env);
+    assert.equal(response.status,308);
+    assert.equal(response.headers.get('location'),'https://splitie.xyz/?utm_source=bing');
+  }
 });

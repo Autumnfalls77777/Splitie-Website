@@ -1,3 +1,4 @@
+import { marketing, downloadResponse } from './marketing-worker.mjs';
 const origin = 'https://splitie.xyz';
 const headers = {
   'Cache-Control': 'private, no-store',
@@ -61,7 +62,7 @@ function render(data, token) {
     <header data-cover="${escape(data.cover)}"><b>${escape(data.emoji)}</b><h1>${escape(data.trip_name)}</h1>
     <p>${date(data.start_date)} to ${date(data.end_date)} · ${data.members.length} people</p>
     <span>Total spent</span><strong>${money(data.total_paise)}</strong></header>
-    <aside><a href="splitie://t/${token}">Open in Splitie</a><a href="https://www.splitie.xyz">Get the app</a></aside>
+    <aside><a href="splitie://t/${token}">Open in Splitie</a><a href="https://splitie.xyz/">Get the app</a></aside>
     <article><div>
     ${section('Who owes whom', data.direct_transfers.map(t => line(name(t.from)+' → '+name(t.to),money(t.amount_paise))))}
     ${section('Net balances', data.members.map(m => line(m.name, m.balance_paise ? money(m.balance_paise) : 'Even',
@@ -69,6 +70,21 @@ function render(data, token) {
     ${section('By category', data.categories.map(c => line(c.category,money(c.amount_paise))))}
     </div><div>${section('Expenses', data.expenses.map(e => line(e.title, money(e.amount_paise),
       e.payer_name+' · '+e.category+' · '+date(e.date)+time(e.time)))) || (data.total_paise ? '' : '<section>No expenses yet.</section>')}</div></article>`,token);
+}
+
+// Invitation pages never fetch or show trip data. Authenticated Splitie
+// resolves the capability and asks for confirmation before membership.
+function invitationPage(token) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Join a trip on Splitie</title><link rel="stylesheet" href="/trip.css"><link rel="stylesheet" href="/marketing.css">
+<script type="module" src="/marketing.mjs"></script></head>
+<body data-invitation="true"><main><nav><a href="/"><img src="/icon.png" alt="" width="36" height="36">Splitie</a></nav>
+<header data-cover="lime"><h1>You’re invited to a trip</h1>
+<p>Open Splitie to preview your invitation and choose whether to join.</p></header>
+<aside><a href="splitie://t/${token}">Open in Splitie</a><a href="/download">Download Android APK</a></aside>
+<section><h2>New to Splitie?</h2><p>Install the APK, then return to the original invitation and tap it again. Sign in and confirm your place in the trip.</p>
+<p>If your invitation has expired, ask the host for a new link.</p></section></main></body></html>`;
 }
 
 const latestApk = 'https://github.com/Autumnfalls77777/Splitie-Website/releases/latest/download/splitie.apk';
@@ -116,10 +132,16 @@ async function download(request) {
 }
 
 export default {
-  async fetch(request, env) {
-    const path = new URL(request.url).pathname;
+  async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const path = url.pathname;
+    if (['splitie.xyz', 'www.splitie.xyz'].includes(url.hostname) &&
+        ['/', '/index.html'].includes(path) && (url.origin !== origin || path !== '/')) {
+      return Response.redirect(origin + '/' + url.search, 308);
+    }
+    if (path.startsWith('/api/marketing/')) return marketing(request,env,ctx);
     if (path === '/download' || path === '/download/') {
-      return download(request);
+      return downloadResponse(request,env,ctx,await download(request));
     }
     if (path === '/.well-known/apple-app-site-association') {
       const details = /^[A-Z0-9]{10}$/.test(env.APPLE_TEAM_ID || '') ?
@@ -138,9 +160,15 @@ export default {
     const token = path.match(/^\/(?:t|api\/public\/trips)\/([a-zA-Z0-9_-]{12,128})\/?$/)?.[1];
     const html = (body,status) => new Response(body,{status,headers:{...headers,'Content-Type':'text/html; charset=utf-8'}});
     const error = (code,message) => api ? Response.json({error:message},{status:code,headers}) :
-      html(layout('Splitie',`<section><h1>${message}</h1><p>${code===404?'Ask the host for a new share link.':'Please try again later.'}</p><a href="https://www.splitie.xyz">Get the app</a></section>`,''),code);
+      html(layout('Splitie',`<section><h1>${message}</h1><p>${code===404?'Ask the host for a new share link.':'Please try again later.'}</p><a href="https://splitie.xyz/">Get the app</a></section>`,''),code);
     if (!['GET','HEAD'].includes(request.method)) return error(405,'Read only');
     if (!token) return error(404,'Link expired or invalid');
+    if (!api && /^i_[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(token)) {
+      return new Response(request.method === 'HEAD' ? null : invitationPage(token), {headers: {
+        ...headers, 'Content-Type':'text/html; charset=utf-8',
+        'Content-Security-Policy':headers['Content-Security-Policy'] + "; script-src 'self'; connect-src 'self'",
+      }});
+    }
     try {
       const limit = await env.TRIP_LIMIT.limit({key:request.headers.get('CF-Connecting-IP') || 'local'});
       if (!limit.success) return error(429,'Too many requests');

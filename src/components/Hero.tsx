@@ -15,7 +15,7 @@ export function Hero() {
             </h1>
 
             <p className="hero-lede">
-              One tab for every shared trip. Add what was spent, see who owes whom, and settle directly.
+              Splitie is an Android app for splitting expenses with friends and roommates. Track shared bills, see who owes whom and settle up.
             </p>
 
             <div className="hero-actions">

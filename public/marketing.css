@@ -1,0 +1,11 @@
+body > .marketing-choice {
+  position:fixed; z-index:1000; bottom:max(12px,env(safe-area-inset-bottom)); left:12px;
+  width:fit-content; max-width:min(390px,calc(100vw - 24px)); box-sizing:border-box;
+  padding:14px; border-radius:16px; background:#192017; color:white;
+  font: 14px/1.45 system-ui,sans-serif; box-shadow:0 5px 22px #0002;
+  display:flex; gap:8px; flex-wrap:wrap; align-items:center;
+}
+body > .marketing-choice span { width:100%; color:white; }
+body > .marketing-choice button { cursor:pointer; font:inherit; padding:10px 15px; border:0; border-radius:24px; background:#f4f5ec; color:#14180f; }
+body > .marketing-choice button:last-child:not(:only-child) { background:#c9f25b; font-weight:600; }
+body > .marketing-choice:has(button:only-child) { position:static; margin:12px auto; padding:0; box-shadow:none; background:transparent; }

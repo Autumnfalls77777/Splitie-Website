@@ -1,46 +1,6 @@
-import type { Metadata, Viewport } from 'next';
+import type { Viewport } from 'next';
 
 import './globals.css';
-
-const title = 'Splitie · Split the bill. Keep the memories.';
-const description =
-  'A free Android app for shared trips. Split expenses, see who owes whom, and settle directly.';
-
-export const metadata: Metadata = {
-  title,
-  description,
-  applicationName: 'Splitie',
-  keywords: [
-    'split expenses',
-    'trip expense splitter',
-    'expense sharing app',
-    'settle up',
-    'Android APK',
-    'Splitie',
-  ],
-  authors: [{ name: 'Prabal Jaiswal' }],
-  creator: 'Prabal Jaiswal',
-  icons: {
-    icon: [{ url: '/favicon.png', type: 'image/png' }],
-    apple: [{ url: '/icon.png', type: 'image/png' }],
-  },
-  openGraph: {
-    title,
-    description,
-    type: 'website',
-    siteName: 'Splitie',
-    locale: 'en_IN',
-  },
-  twitter: {
-    card: 'summary',
-    title,
-    description,
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -54,7 +14,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <head>
+        <link rel="preload" href="/fonts/BricolageGrotesque-800.ttf" as="font" type="font/ttf" crossOrigin="anonymous" />
+        <link rel="stylesheet" href="/marketing.css" />
+      </head>
+      <body>{children}<script type="module" src="/marketing.mjs" /></body>
     </html>
   );
 }

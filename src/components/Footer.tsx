@@ -6,6 +6,7 @@ const sections = [
   { href: '#features', label: 'The app' },
   { href: '#install', label: 'Install' },
   { href: '#updates', label: "What's new" },
+  { href: '#faq', label: 'FAQ' },
   { href: '#support', label: 'Support' },
 ];
 
@@ -13,13 +14,11 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="container-page py-12 sm:py-16">
-        <p className="footer-wordmark" aria-hidden="true">
-          splitie.
-        </p>
+        <p className="footer-wordmark" aria-hidden="true" />
 
         <div className="footer-grid">
           <div>
-            <a href="#top" className="text-ink" aria-label="Back to top">
+            <a href="#top" className="text-ink" aria-label="Splitie, back to top">
               <Logo markClassName="h-8 w-8" wordmarkClassName="text-[1.75rem]" />
             </a>
             <p className="footer-note">
@@ -58,7 +57,7 @@ export function Footer() {
               <h3>Privacy</h3>
               <p>
                 Account details, trips, expenses and push tokens are stored in Supabase. PostHog
-                records product analytics and approximate location from your IP; Sentry records
+                measures optional product usage and marketing sources. Sentry records
                 crashes. No precise location, contacts, SMS, bank, card or UPI data. Email us for a
                 copy or deletion. Not for under-18s. The full policy is in the app.
               </p>
