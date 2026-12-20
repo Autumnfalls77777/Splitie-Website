@@ -144,7 +144,7 @@ export default {
         ['/', '/index.html'].includes(path) && (url.origin !== origin || path !== '/')) {
       return Response.redirect(origin + '/' + url.search, 308);
     }
-    if (path.startsWith('/api/marketing/')) return marketing(request,env,ctx);
+    if (path.startsWith('/api/marketing/')) return marketing(request,env);
     if (path === '/download' || path === '/download/') {
       return downloadResponse(request,env,ctx,await download(request));
     }

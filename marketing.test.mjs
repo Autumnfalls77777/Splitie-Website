@@ -107,3 +107,21 @@ test('summary referrals stay separate from invitations', () => {
   assert.equal(visit.source, 'trip_share');
   assert.equal(visit.content, 'button');
 });
+
+test('visit reports capture outcome without disclosing cookies or upstream errors',async t=>{
+  const {payloads,run}=setup(t);
+  const visit=()=>run('/api/marketing/website_visited','POST');
+  const accepted=await visit();
+  assert.equal(accepted.headers.get('X-Splitie-Analytics'),'accepted');
+  assert.equal(payloads[0].distinct_id,'splitie-web-'+key);
+  assert.equal(payloads[0].properties.utm_source,'instagram');
+  const skipped=await run('/api/marketing/website_visited','POST',{dnt:'1'});
+  assert.equal(skipped.headers.get('X-Splitie-Analytics'),'skipped');
+  assert.equal(payloads.length,1);
+  const warnings=t.mock.method(console,'warn',()=>{});
+  globalThis.fetch.mock.mockImplementationOnce(async()=>new Response('private',{status:401}));
+  assert.equal((await visit()).status,502);
+  globalThis.fetch.mock.mockImplementationOnce(async()=>{throw new Error('private')});
+  assert.equal((await visit()).status,503);
+  assert.deepEqual(warnings.mock.calls.map(c=>c.arguments),['rejected','unavailable'].map(reason=>['Marketing delivery failed','website_visited',reason]));
+});
