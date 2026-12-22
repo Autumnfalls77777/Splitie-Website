@@ -13,6 +13,27 @@ export type UpdateEntry = {
 
 export const updates: UpdateEntry[] = [
   {
+    version: '1.0.6',
+    date: '2026-12-22',
+    title: 'See who owes whom at a glance',
+    notes: [
+      'Each pair under Between others now shows both people and the amount owed. Tap View list to scroll through their expenses and payments.',
+      'Open Copy on a trip to copy the code or invitation link. Shared summaries now open on the website again.',
+      'Start a new trip from the top of the add menu, or try each notification sound in Settings.',
+      'Find Optional Usage Analytics above Export everything in Settings. It defaults to on for new sign-ups and can also be turned off from the Privacy Policy before signing up.',
+    ],
+    type: 'apk',
+  },
+  {
+    version: '1.0.5',
+    date: '2026-12-22',
+    title: 'A smaller Android download',
+    notes: [
+      'The Android installer is smaller and includes all five notification sounds.',
+    ],
+    type: 'apk',
+  },
+  {
     version: '1.0.4',
     date: '2026-12-22',
     title: 'Meet Splivia',

@@ -71,7 +71,7 @@ export function UpdatesSection() {
 
         <div>
           {latest ? (
-            <UpdateRow entry={latest} />
+            <UpdateRow entry={{ ...latest, date }} />
           ) : (
             <article className="update-row">
               <div className="update-meta">
