@@ -1,0 +1,40 @@
+.blog { padding-block: clamp(3rem, 7vw, 6rem); }
+.blog h1, .blog h2 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  text-wrap: balance;
+}
+.blog h1 { font-size: clamp(3.5rem, 8vw, 6rem); line-height: 1; letter-spacing: -.055em; }
+.blog h2 { font-size: clamp(1.45rem, 2.3vw, 2rem); line-height: 1.14; letter-spacing: -.036em; }
+.blog-category {
+  font-size: .77rem;
+  font-weight: 800;
+  color: var(--lime-ink);
+  background: var(--lime-soft);
+  border-radius: .4rem;
+  padding: .35rem .7rem;
+  width: fit-content;
+}
+.blog-entry {
+  display: grid;
+  grid-template-columns: 9rem 1fr auto;
+  gap: 1.25rem;
+  align-items: center;
+  padding-block: 2rem;
+}
+.blog-entry p { color: var(--ink-muted); margin-top: .55rem; line-height: 1.6; }
+.blog-article { max-width: 47rem; margin-inline: auto; }
+.blog-article h1 { font-size: clamp(2.35rem, 5vw, 4rem); margin: 1.25rem 0 2rem; line-height: 1.05; }
+.blog-copy { font-size: clamp(1.04rem, 2vw, 1.14rem); line-height: 1.8; }
+.blog-copy > * + * { margin-top: 1.15rem; }
+.blog-copy h2 { margin-top: 2.5rem; }
+.blog-copy li { margin: .6rem 0 0 1.5rem; padding-left: .4rem; }
+.blog-copy ul { list-style: disc; }
+.blog-copy ol { list-style: decimal; }
+.blog-copy li::marker { color: var(--lime-ink); font-weight: 800; }
+.blog-copy a, .blog-article > a:hover { text-decoration: underline var(--lime-deep) 2px; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .blog-entry { grid-template-columns: 1fr auto; gap: .85rem; padding-block: 1.5rem; }
+  .blog-entry div { grid-column: span 2; grid-row: 2; }
+  .blog-entry > span:last-child { width: 2rem; height: 2rem; }
+}

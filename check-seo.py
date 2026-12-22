@@ -9,12 +9,14 @@ from xml.etree import ElementTree
 root = Path('out')
 home = 'https://splivia.xyz/'
 urls = ElementTree.parse(root / 'sitemap.xml').findall('{*}url/{*}loc')
-assert [url.text for url in urls] == [home, home + "privacy/", home + "terms/"]
+blog = home + 'blog/'
+articles = {blog + path.stem + '/' for path in Path('content/blog').glob('*.md')}
+assert articles and {url.text for url in urls} == {home, home + 'privacy/', home + 'terms/', blog, *articles}
 rules = RobotFileParser()
 rules.parse((root / 'robots.txt').read_text().splitlines())
 assert rules.site_maps() == [home + 'sitemap.xml']
 for agent in ['Googlebot', 'bingbot', 'OAI-SearchBot', 'PerplexityBot']:
-    assert rules.can_fetch(agent, home)
+    assert all(rules.can_fetch(agent, url.text) for url in urls)
 assert not rules.can_fetch('GPTBot', home)
 
 
@@ -31,6 +33,30 @@ class Page(HTMLParser):
         return [a.get(attr) for t, a in self.tags if t == tag
                 and all(a.get(k) == v for k, v in filters.items())]
 
+
+index = Page(root / 'blog/index.html')
+titles, descriptions = set(), set()
+for url in [blog, *articles]:
+    path = '/' + url.removeprefix(home)
+    html = (root / path[1:] / 'index.html').read_text()
+    post = Page(root / path[1:] / 'index.html')
+    title, = post.values('meta', 'content', property='og:title')
+    desc, = post.values('meta', 'content', name='description')
+    assert title and desc and title not in titles and desc not in descriptions
+    titles.add(title)
+    descriptions.add(desc)
+    assert post.values('meta', 'content', property='og:description') == [desc]
+    assert post.values('meta', 'content', property='og:image') == [home + 'icon.png']
+    assert post.values('link', 'href', rel='canonical') == [url]
+    assert post.values('meta', 'content', property='og:url') == [url]
+    assert len(post.values('h1', 'id')) == 1 and '<title>' in html
+    assert all('noindex' not in value for value in post.values('meta', 'content', name='robots'))
+    for href in post.values('a', 'href'):
+        if href.startswith('/blog/'):
+            assert home + href[1:] in articles | {blog}, href
+    if url != blog:
+        assert path in index.values('a', 'href')
+        assert post.values('h2', 'id') and post.values('article', 'id')
 
 for path in ['privacy', 'terms']:
     legal = Page(root / path / 'index.html')

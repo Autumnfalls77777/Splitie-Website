@@ -135,6 +135,9 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const path = url.pathname;
+    if (path === '/lander' || path === '/lander/') {
+      return Response.redirect(origin + '/', 308);
+    }
     const legal = /^\/(terms|tos|privacy|privacy-policy)(?:\/index\.html|\/)?$/.exec(path);
     if (legal) {
       const target = legal[1].startsWith('privacy') ? '/privacy/' : '/terms/';

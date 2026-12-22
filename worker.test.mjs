@@ -113,6 +113,18 @@ test('download never serves an error page as an APK', async t => {
   assert.equal(response.headers.has('Content-Disposition'), false);
 });
 
+test('lander redirects directly to the canonical root and drops query parameters', async () => {
+  const { assets } = JSON.parse(readFileSync('wrangler.jsonc'));
+  for (const path of ['/lander', '/lander/']) {
+    assert.ok(assets.run_worker_first.includes(path));
+    for (const host of ['splivia.xyz', 'www.splivia.xyz', 'app.splivia.xyz']) {
+      const response = await worker.fetch(new Request('https://' + host + path + '?next=/download'), env);
+      assert.equal(response.status, 308);
+      assert.equal(response.headers.get('location'), 'https://splivia.xyz/');
+    }
+  }
+});
+
 test('canonical homepage redirects keep campaign parameters',async()=>{
   for (const url of ['http://splivia.xyz/', 'https://www.splivia.xyz/', 'https://splivia.xyz/index.html']) {
     const response=await worker.fetch(new Request(url+'?utm_source=bing'),env);

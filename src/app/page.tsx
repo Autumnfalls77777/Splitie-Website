@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Founder } from '@/components/Founder';
 import { Footer } from '@/components/Footer';
 import { Hero } from '@/components/Hero';
 import { Install } from '@/components/Install';
@@ -116,6 +117,7 @@ export default function HomePage() {
             </details>
           ))}
         </section>
+        <Founder />
         <Support />
       </main>
 

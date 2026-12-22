@@ -1876,3 +1876,24 @@
     transition: none;
   }
 }
+
+.nav-blog {
+  border: 1.5px solid var(--lime);
+  border-radius: 6px;
+  padding: .48rem 1.15rem;
+  font-weight: 800;
+  color: var(--lime-ink);
+  box-shadow: 0 0 14px #c9f25b42, inset 0 0 8px #c9f25b12;
+  transition: box-shadow .2s;
+}
+.nav-blog:hover, .nav-blog:focus-visible {
+  box-shadow: 0 0 19px #c9f25b80, inset 0 0 10px #c9f25b24;
+}
+@media (max-width: 639px) {
+  .nav-download { width: 40px; padding: 0; }
+  .nav-blog { padding-inline: .75rem; }
+}
+@media (max-width: 370px) {
+  .nav-download { width: 36px; }
+  .nav-blog { padding-inline: .55rem; }
+}
