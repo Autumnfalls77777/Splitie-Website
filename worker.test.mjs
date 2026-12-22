@@ -147,3 +147,20 @@ test('legal links resolve to the full static documents without redirect loops',a
     assert.match(await result.text(),/notify registered users/);
   }
 });
+
+test('release endpoint refreshes without rebuilding and rejects incomplete releases', async t => {
+  const asset = { name: 'splivia.apk', state: 'uploaded', digest: 'sha256:' + 'ab'.repeat(32) };
+  let tag = 'v2.0.0';
+  t.mock.method(globalThis, 'fetch', async () => Response.json({
+    tag_name: tag, published_at: '2026-12-22T00:00:00Z', assets: [asset],
+  }));
+  for (const version of ['2.0.0', '2.1.0']) {
+    tag = 'v' + version;
+    const res = await call('/api/release');
+    assert.equal(res.headers.get('cache-control'), 'public, max-age=300');
+    assert.equal((await res.json()).version, version);
+  }
+  asset.digest = null;
+  assert.equal((await call('/api/release')).status, 503);
+  assert.equal((await call('/api/release', {}, 'POST')).status, 405);
+});

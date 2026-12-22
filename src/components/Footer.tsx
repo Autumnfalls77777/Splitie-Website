@@ -1,4 +1,7 @@
-import { APK_VERSION, CONTACT_EMAIL, RELEASES_URL } from '@/config';
+'use client';
+
+import { useLatestRelease } from './LatestRelease';
+import { CONTACT_EMAIL, RELEASES_URL } from '@/config';
 import { Icon } from './Icons';
 import { Logo } from './Logo';
 
@@ -11,6 +14,7 @@ const sections = [
 ];
 
 export function Footer() {
+  const { version } = useLatestRelease();
   return (
     <footer className="site-footer">
       <div className="container-page py-12 sm:py-16">
@@ -80,7 +84,7 @@ export function Footer() {
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} Splivia. Made by Autumn (Prabal Jaiswal).</p>
           <p>
-            Android 7.0+ · v{APK_VERSION} · Not on the Play Store.
+            Android 7.0+ · v{version} · Not on the Play Store.
           </p>
         </div>
       </div>

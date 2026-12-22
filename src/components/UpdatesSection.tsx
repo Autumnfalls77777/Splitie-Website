@@ -1,4 +1,7 @@
-import { APK_DATE, APK_VERSION, RELEASES_URL } from '@/config';
+'use client';
+
+import { useLatestRelease } from './LatestRelease';
+import { RELEASES_URL } from '@/config';
 import { updates, type UpdateEntry } from '@/updates';
 import { Icon } from './Icons';
 
@@ -49,9 +52,10 @@ function UpdateRow({ entry }: { entry: UpdateEntry }) {
 }
 
 export function UpdatesSection() {
-  const latest = updates.find(entry => entry.version === APK_VERSION);
+  const { version, date } = useLatestRelease();
+  const latest = updates.find(entry => entry.version === version);
   const older = updates.filter(entry =>
-    entry.version.localeCompare(APK_VERSION, 'en', { numeric: true }) < 0
+    entry.version.localeCompare(version, 'en', { numeric: true }) < 0
   );
 
   return (
@@ -71,8 +75,8 @@ export function UpdatesSection() {
           ) : (
             <article className="update-row">
               <div className="update-meta">
-                <p className="update-version">v{APK_VERSION}</p>
-                <time className="update-date" dateTime={APK_DATE}>{formatDate(APK_DATE)}</time>
+                <p className="update-version">v{version}</p>
+                <time className="update-date" dateTime={date}>{formatDate(date)}</time>
               </div>
               <h3><a href={RELEASES_URL}>Read the release notes on GitHub</a></h3>
             </article>

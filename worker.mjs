@@ -1,3 +1,4 @@
+import { getLatestRelease } from './release.ts';
 import { marketing, downloadResponse } from './marketing-worker.mjs';
 const origin = 'https://splivia.xyz';
 const headers = {
@@ -146,6 +147,23 @@ export default {
     if (['splivia.xyz', 'www.splivia.xyz'].includes(url.hostname) &&
         ['/', '/index.html'].includes(path) && (url.origin !== origin || path !== '/')) {
       return Response.redirect(origin + '/' + url.search, 308);
+    }
+    if (path === '/api/release') {
+      if (request.method !== 'GET') return new Response(null, { status: 405, headers: { Allow: 'GET' } });
+      const cache = globalThis.caches?.default;
+      const key = url.origin + path;
+      const cached = await cache?.match(key);
+      if (cached) return cached;
+      try {
+        const release = await getLatestRelease();
+        const response = Response.json(release, {
+          headers: { 'Cache-Control': 'public, max-age=300', 'X-Robots-Tag': 'noindex' },
+        });
+        if (cache) ctx.waitUntil(cache.put(key, response.clone()));
+        return response;
+      } catch {
+        return Response.json({ error: 'Release unavailable' }, { status: 503, headers });
+      }
     }
     if (path.startsWith('/api/marketing/')) return marketing(request,env);
     if (path === '/download' || path === '/download/') {

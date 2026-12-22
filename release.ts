@@ -15,7 +15,7 @@ type Release = {
   sha256: string;
 };
 
-/** Fetch once during static export. Keep the tag, download and checksum together. */
+/** Used by the static fallback and the live release endpoint. Keep the tag, download and checksum together. */
 export async function getLatestRelease(): Promise<Release> {
   const response = await fetch(`https://api.github.com/repos/${REPOSITORY}/releases/latest`, {
     headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'splivia-website' },

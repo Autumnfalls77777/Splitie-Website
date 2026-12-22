@@ -7,7 +7,7 @@ import { Ledger } from '@/components/Ledger';
 import { Nav } from '@/components/Nav';
 import { Support } from '@/components/Support';
 import { UpdatesSection } from '@/components/UpdatesSection';
-import { APK_VERSION } from '@/config';
+import { ReleaseSchema } from '@/components/LatestRelease';
 
 const title = 'Splivia — Split Expenses with Friends & Groups';
 const description =
@@ -76,7 +76,6 @@ const structuredData = {
       downloadUrl: 'https://splivia.xyz/download',
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'Android 7.0+',
-      softwareVersion: APK_VERSION,
       description: 'Track shared expenses, split bills and record settlements with friends and roommates.',
       featureList: ['Equal and unequal splits', 'Trip balances', 'Settlement reminders'],
       author: { '@type': 'Person', name: 'Prabal Jaiswal' },
@@ -123,10 +122,7 @@ export default function HomePage() {
 
       <Footer />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
+      <ReleaseSchema data={structuredData} />
     </>
   );
 }

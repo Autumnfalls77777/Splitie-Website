@@ -22,6 +22,7 @@
       "/tos/*",
       "/privacy-policy",
       "/privacy-policy/*",
+      "/api/release",
       "/download",
       "/download/",
       "/t/*",
