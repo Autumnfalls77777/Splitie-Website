@@ -1,6 +1,9 @@
 import { getLatestRelease } from './release.ts';
 import { marketing, downloadResponse } from './marketing-worker.mjs';
 const origin = 'https://splivia.xyz';
+// The public summary RPC uses the same anonymous access as the app.
+const publicUrl = 'https://eisiustntaposaxaqtam.supabase.co';
+const publishableKey = 'sb_publishable_c9fEGzvxauI53_HnMcYVYQ_6GQmopY3';
 const headers = {
   'Cache-Control': 'private, no-store',
   'X-Robots-Tag': 'noindex, nofollow',
@@ -198,8 +201,11 @@ export default {
     try {
       const limit = await env.TRIP_LIMIT.limit({key:request.headers.get('CF-Connecting-IP') || 'local'});
       if (!limit.success) return error(429,'Too many requests');
-      const response = await fetch(env.SUPABASE_URL+'/rest/v1/rpc/get_trip_summary_by_token', {
-        method:'POST', headers:{apikey:env.SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},
+      const configured = env.SUPABASE_URL && env.SUPABASE_PUBLISHABLE_KEY;
+      const endpoint = configured ? env.SUPABASE_URL.replace(/\/$/, '') : publicUrl;
+      const key = configured ? env.SUPABASE_PUBLISHABLE_KEY : publishableKey;
+      const response = await fetch(endpoint+'/rest/v1/rpc/get_trip_summary_by_token', {
+        method:'POST', headers:{apikey:key,'Content-Type':'application/json'},
         body: JSON.stringify({p_token:token}), signal:AbortSignal.timeout(8000),
       });
       if (!response.ok) return error(503,'Summary temporarily unavailable');

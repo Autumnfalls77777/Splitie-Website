@@ -164,3 +164,16 @@ test('release endpoint refreshes without rebuilding and rejects incomplete relea
   assert.equal((await call('/api/release')).status, 503);
   assert.equal((await call('/api/release', {}, 'POST')).status, 405);
 });
+
+test('shared summaries use the public app endpoint without deployment secrets', async t => {
+  t.mock.method(globalThis, 'fetch', async (url, init) => {
+    assert.match(url, /^https:\/\/[a-z]+\.supabase\.co\/rest\/v1\/rpc\/get_trip_summary_by_token$/);
+    assert.match(init.headers.apikey, /^sb_publishable_/);
+    assert.deepEqual(JSON.parse(init.body), { p_token: token });
+    return Response.json(row);
+  });
+  const res = await call('/t/' + token + '?utm_source=trip_share',
+    { SUPABASE_URL: undefined, SUPABASE_PUBLISHABLE_KEY: undefined });
+  assert.equal(res.status, 200);
+  assert.match(await res.text(), /Who owes whom/);
+});
