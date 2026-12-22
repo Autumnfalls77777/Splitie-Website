@@ -1,5 +1,5 @@
 import { marketing, downloadResponse } from './marketing-worker.mjs';
-const origin = 'https://splitie.xyz';
+const origin = 'https://splivia.xyz';
 const headers = {
   'Cache-Control': 'private, no-store',
   'X-Robots-Tag': 'noindex, nofollow',
@@ -32,7 +32,7 @@ function summary(row) {
 
 function layout(title, body, token) {
   const label = escape(title);
-  const description = 'See who paid what and who owes whom on Splitie.';
+  const description = 'See who paid what and who owes whom on Splivia.';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="theme-color" content="#0F1308"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>${label}</title><meta property="og:title" content="${label}">
@@ -41,8 +41,8 @@ function layout(title, body, token) {
 <meta name="twitter:card" content="summary"><meta name="twitter:title" content="${label}">
 <meta name="twitter:description" content="${description}"><meta name="twitter:image" content="${origin}/icon.png">
 <link rel="icon" href="/favicon.png"><link rel="stylesheet" href="/trip.css"></head>
-<body><main><nav><a href="/"><img alt="" width="36" height="36" src="/icon.png">Splitie</a><small>View only</small></nav>
-${body}<footer>Only trip members can make changes in Splitie.</footer></main></body></html>`;
+<body><main><nav><a href="/"><img alt="" width="36" height="36" src="/icon.png">Splivia</a><small>View only</small></nav>
+${body}<footer>Only trip members can make changes in Splivia.</footer></main></body></html>`;
 }
 
 function render(data, token) {
@@ -58,11 +58,11 @@ function render(data, token) {
   const line = (label, value, detail = '') => `<div class="line"><div>${escape(label)}<span>${escape(detail)}</span></div><strong>${escape(value)}</strong></div>`;
   const section = (title, rows) => rows.length ? `<section><h2>${title}</h2>${rows.join('')}</section>` : '';
   const name = i => data.members[i].name;
-  return layout(data.trip_name + ' on Splitie', `
+  return layout(data.trip_name + ' on Splivia', `
     <header data-cover="${escape(data.cover)}"><b>${escape(data.emoji)}</b><h1>${escape(data.trip_name)}</h1>
     <p>${date(data.start_date)} to ${date(data.end_date)} · ${data.members.length} people</p>
     <span>Total spent</span><strong>${money(data.total_paise)}</strong></header>
-    <aside><a href="splitie://t/${token}">Open in Splitie</a><a href="https://splitie.xyz/?utm_source=trip_share&amp;utm_medium=referral&amp;utm_campaign=trip_summaries&amp;utm_content=button">Get the app</a></aside>
+    <aside><a href="splivia://t/${token}">Open in Splivia</a><a href="https://splivia.xyz/?utm_source=trip_share&amp;utm_medium=referral&amp;utm_campaign=trip_summaries&amp;utm_content=button">Get the app</a></aside>
     <article><div>
     ${section('Who owes whom', data.direct_transfers.map(t => line(name(t.from)+' → '+name(t.to),money(t.amount_paise))))}
     ${section('Net balances', data.members.map(m => line(m.name, m.balance_paise ? money(m.balance_paise) : 'Even',
@@ -72,29 +72,29 @@ function render(data, token) {
       e.payer_name+' · '+e.category+' · '+date(e.date)+time(e.time)))) || (data.total_paise ? '' : '<section>No expenses yet.</section>')}</div></article>`,token);
 }
 
-// Invitation pages never fetch or show trip data. Authenticated Splitie
+// Invitation pages never fetch or show trip data. Authenticated Splivia
 // resolves the capability and asks for confirmation before membership.
 function invitationPage(token) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>Join a trip on Splitie</title><link rel="stylesheet" href="/trip.css"><link rel="stylesheet" href="/marketing.css">
+<title>Join a trip on Splivia</title><link rel="stylesheet" href="/trip.css"><link rel="stylesheet" href="/marketing.css">
 <script type="module" src="/marketing.mjs"></script></head>
-<body data-invitation="true"><main><nav><a href="/"><img src="/icon.png" alt="" width="36" height="36">Splitie</a></nav>
+<body data-invitation="true"><main><nav><a href="/"><img src="/icon.png" alt="" width="36" height="36">Splivia</a></nav>
 <header data-cover="lime"><h1>You’re invited to a trip</h1>
-<p>Open Splitie to preview your invitation and choose whether to join.</p></header>
-<aside><a href="splitie://t/${token}">Open in Splitie</a><a href="/download">Download Android APK</a></aside>
-<section><h2>New to Splitie?</h2><p>Install the APK, then return to the original invitation and tap it again. Sign in and confirm your place in the trip.</p>
+<p>Open Splivia to preview your invitation and choose whether to join.</p></header>
+<aside><a href="splivia://t/${token}">Open in Splivia</a><a href="/download">Download Android APK</a></aside>
+<section><h2>New to Splivia?</h2><p>Install the APK, then return to the original invitation and tap it again. Sign in and confirm your place in the trip.</p>
 <p>If your invitation has expired, ask the host for a new link.</p></section></main></body></html>`;
 }
 
-const latestApk = 'https://github.com/Autumnfalls77777/Splitie-Website/releases/latest/download/splitie.apk';
+const latestApk = 'https://github.com/Autumnfalls77777/Splivia-Website/releases/latest/download/splivia.apk';
 
 async function download(request) {
   if (!['GET', 'HEAD'].includes(request.method)) {
     return new Response(null, { status: 405, headers: { ...headers, Allow: 'GET, HEAD' } });
   }
   // Follow GitHub's signed asset redirect here. Never forward cookies or credentials.
-  const upstream = new Headers({ 'Accept-Encoding': 'identity', 'User-Agent': 'Splitie-Download' });
+  const upstream = new Headers({ 'Accept-Encoding': 'identity', 'User-Agent': 'Splivia-Download' });
   for (const key of ['Range', 'If-Range']) {
     if (request.headers.has(key)) upstream.set(key, request.headers.get(key));
   }
@@ -118,13 +118,13 @@ async function download(request) {
     }
     const result = new Headers(headers);
     result.set('Content-Type', 'application/vnd.android.package-archive');
-    result.set('Content-Disposition', 'attachment; filename="splitie.apk"');
+    result.set('Content-Disposition', 'attachment; filename="splivia.apk"');
     for (const key of ['Content-Length', 'Content-Range', 'Accept-Ranges', 'ETag', 'Last-Modified']) {
       if (file.headers.has(key)) result.set(key, file.headers.get(key));
     }
     return new Response(request.method === 'HEAD' ? null : file.body, { status: file.status, headers: result });
   } catch {
-    return new Response('Splitie could not reach the latest APK. Please retry or download directly from ' + latestApk,
+    return new Response('Splivia could not reach the latest APK. Please retry or download directly from ' + latestApk,
       { status: 503, headers: { ...headers, 'Retry-After': '15', 'Content-Type': 'text/plain; charset=utf-8' } });
   } finally {
     clearTimeout(timer);
@@ -140,7 +140,7 @@ export default {
       const target = legal[1].startsWith('privacy') ? '/privacy/' : '/terms/';
       if (path !== target) return Response.redirect(url.origin + target + url.search, 308);
     }
-    if (['splitie.xyz', 'www.splitie.xyz'].includes(url.hostname) &&
+    if (['splivia.xyz', 'www.splivia.xyz'].includes(url.hostname) &&
         ['/', '/index.html'].includes(path) && (url.origin !== origin || path !== '/')) {
       return Response.redirect(origin + '/' + url.search, 308);
     }
@@ -150,14 +150,14 @@ export default {
     }
     if (path === '/.well-known/apple-app-site-association') {
       const details = /^[A-Z0-9]{10}$/.test(env.APPLE_TEAM_ID || '') ?
-        [{appID: env.APPLE_TEAM_ID+'.app.splitie.mobile', paths:['/t/*']}] : [];
+        [{appID: env.APPLE_TEAM_ID+'.app.splivia.mobile', paths:['/t/*']}] : [];
       return Response.json({applinks:{apps:[],details}});
     }
     if (path === '/.well-known/assetlinks.json') {
       const fingerprints = (env.ANDROID_SHA256 || '').toUpperCase().split(',').map(s => s.trim())
         .filter(s => /^([A-F0-9]{2}:){31}[A-F0-9]{2}$/.test(s));
       return Response.json(fingerprints.length ? [{relation:['delegate_permission/common.handle_all_urls'],
-        target:{namespace:'android_app',package_name:'app.splitie.mobile',sha256_cert_fingerprints:fingerprints}}] : []);
+        target:{namespace:'android_app',package_name:'app.splivia.mobile',sha256_cert_fingerprints:fingerprints}}] : []);
     }
     // Keep the token in the original URL. Redirecting to /open/ loses it.
     const api = path.startsWith('/api/public/trips/');
@@ -165,7 +165,7 @@ export default {
     const token = path.match(/^\/(?:t|api\/public\/trips)\/([a-zA-Z0-9_-]{12,128})\/?$/)?.[1];
     const html = (body,status) => new Response(body,{status,headers:{...headers,'Content-Type':'text/html; charset=utf-8'}});
     const error = (code,message) => api ? Response.json({error:message},{status:code,headers}) :
-      html(layout('Splitie',`<section><h1>${message}</h1><p>${code===404?'Ask the host for a new share link.':'Please try again later.'}</p><a href="https://splitie.xyz/">Get the app</a></section>`,''),code);
+      html(layout('Splivia',`<section><h1>${message}</h1><p>${code===404?'Ask the host for a new share link.':'Please try again later.'}</p><a href="https://splivia.xyz/">Get the app</a></section>`,''),code);
     if (!['GET','HEAD'].includes(request.method)) return error(405,'Read only');
     if (!token) return error(404,'Link expired or invalid');
     if (!api && /^i_[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(token)) {

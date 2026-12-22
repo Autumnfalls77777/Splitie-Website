@@ -10,7 +10,7 @@ const env = {
 };
 const token = 'abcd1234567890';
 const call = (path, options={}, method='GET') => worker.fetch(
-  new Request('https://splitie.xyz'+path,{method}), {...env,...options});
+  new Request('https://splivia.xyz'+path,{method}), {...env,...options});
 const row = {
   trip_name:'Goa <script>', emoji:'🌴', start_date:'2026-03-02',end_date:'2026-03-04',
   trip_id:'private',currency:'INR', total_paise:200,
@@ -47,7 +47,7 @@ test('serves both app associations as JSON without redirects',async()=>{
   assert.equal(android.status,200);
   assert.equal((await android.json())[0].target.sha256_cert_fingerprints[0],env.ANDROID_SHA256);
   const apple=await call('/.well-known/apple-app-site-association',{APPLE_TEAM_ID:'1234567890'});
-  assert.equal((await apple.json()).applinks.details[0].appID,'1234567890.app.splitie.mobile');
+  assert.equal((await apple.json()).applinks.details[0].appID,'1234567890.app.splivia.mobile');
 });
 
 test('older trip links render on the original URL without detailed expense fields', async t => {
@@ -58,9 +58,9 @@ test('older trip links render on the original URL without detailed expense field
   assert.equal(res.headers.get('Location'), null);
   const html = await res.text();
   assert.match(html,/Who owes whom/);
-  assert.ok(html.includes('href="https://splitie.xyz/?utm_source=trip_share&amp;utm_medium=referral&amp;utm_campaign=trip_summaries&amp;utm_content=button">Get the app'));
+  assert.ok(html.includes('href="https://splivia.xyz/?utm_source=trip_share&amp;utm_medium=referral&amp;utm_campaign=trip_summaries&amp;utm_content=button">Get the app'));
   assert.match(html,/content="#0F1308"/);
-  assert.ok(html.includes('splitie://t/' + token));
+  assert.ok(html.includes('splivia://t/' + token));
   assert.doesNotMatch(html,/No expenses yet|play\.google|—|–|\/open\//);
 });
 test('old net-only summaries never invent a lender',async t=>{
@@ -70,7 +70,7 @@ test('old net-only summaries never invent a lender',async t=>{
 });
 
 test('downloads stream only the latest GitHub APK as an attachment', async t => {
-  const target = 'https://github.com/Autumnfalls77777/Splitie-Website/releases/latest/download/splitie.apk';
+  const target = 'https://github.com/Autumnfalls77777/Splivia-Website/releases/latest/download/splivia.apk';
   t.mock.method(globalThis, 'fetch', async (url, options) => {
     assert.equal(url, target);
     assert.equal(options.redirect, 'follow');
@@ -78,9 +78,9 @@ test('downloads stream only the latest GitHub APK as an attachment', async t => 
     return new Response('PK', { headers: { 'Content-Type': 'application/octet-stream' } });
   });
   for (const path of ['/download', '/download/', '/download?version=1.0.1']) {
-    const response = await worker.fetch(new Request('https://www.splitie.xyz' + path), env);
+    const response = await worker.fetch(new Request('https://www.splivia.xyz' + path), env);
     assert.equal(response.status, 200);
-    assert.equal(response.headers.get('content-disposition'), 'attachment; filename="splitie.apk"');
+    assert.equal(response.headers.get('content-disposition'), 'attachment; filename="splivia.apk"');
     assert.equal(await response.text(), 'PK');
     assert.match(response.headers.get('cache-control'), /no-store/);
   }
@@ -98,7 +98,7 @@ test('download supports partial transfers without forwarding credentials', async
       'Content-Type': 'application/vnd.android.package-archive', 'Content-Range': 'bytes 0-1/100',
     } });
   });
-  const response = await worker.fetch(new Request('https://splitie.xyz/download', {
+  const response = await worker.fetch(new Request('https://splivia.xyz/download', {
     headers: { Range: 'bytes=0-1', Cookie: 'private', Authorization: 'private' },
   }), env);
   assert.equal(response.status, 206);
@@ -114,21 +114,21 @@ test('download never serves an error page as an APK', async t => {
 });
 
 test('canonical homepage redirects keep campaign parameters',async()=>{
-  for (const url of ['http://splitie.xyz/', 'https://www.splitie.xyz/', 'https://splitie.xyz/index.html']) {
+  for (const url of ['http://splivia.xyz/', 'https://www.splivia.xyz/', 'https://splivia.xyz/index.html']) {
     const response=await worker.fetch(new Request(url+'?utm_source=bing'),env);
     assert.equal(response.status,308);
-    assert.equal(response.headers.get('location'),'https://splitie.xyz/?utm_source=bing');
+    assert.equal(response.headers.get('location'),'https://splivia.xyz/?utm_source=bing');
   }
 });
 
 test('legal links resolve to the full static documents without redirect loops',async()=>{
   for (const [route,alias] of [['terms','tos'],['privacy','privacy-policy']]) {
     for (const path of [route,alias,alias+'/',route+'/index.html']) {
-      const res=await worker.fetch(new Request('https://splitie.xyz/'+path+'?ref=mail'),env);
+      const res=await worker.fetch(new Request('https://splivia.xyz/'+path+'?ref=mail'),env);
       assert.equal(res.status,308);
-      assert.equal(res.headers.get('location'),'https://splitie.xyz/'+route+'/?ref=mail');
+      assert.equal(res.headers.get('location'),'https://splivia.xyz/'+route+'/?ref=mail');
     }
-    const result=await worker.fetch(new Request('https://splitie.xyz/'+route+'/'),{
+    const result=await worker.fetch(new Request('https://splivia.xyz/'+route+'/'),{
       ASSETS:{fetch:()=>new Response(readFileSync('public/'+route+'/index.html'))},
     });
     assert.equal(result.status,200);

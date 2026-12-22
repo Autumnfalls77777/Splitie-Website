@@ -4,7 +4,7 @@ import { Icon } from './Icons';
 const quickLinks = [
   {
     href: '#install',
-    label: 'Install Splitie',
+    label: 'Install Splivia',
     body: 'Verify the APK and follow the Android installation steps.',
   },
   {
@@ -20,7 +20,7 @@ const quickLinks = [
   {
     href: '#terms',
     label: 'Terms',
-    body: 'The short version of the rules for using Splitie.',
+    body: 'The short version of the rules for using Splivia.',
   },
 ];
 
@@ -35,7 +35,7 @@ export function Support() {
           </p>
           <h2 className="section-title">Need a hand?</h2>
           <p className="section-lede">
-            Splitie is built by one person, so replies come from a real human. Bugs, confusing
+            Splivia is built by one person, so replies come from a real human. Bugs, confusing
             balances, or a feature you keep wishing for — send it over.
           </p>
 

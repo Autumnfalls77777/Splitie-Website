@@ -13,12 +13,12 @@ const steps = [
   },
   {
     title: 'Install and sign in',
-    body: 'If Play Protect warns you, choose More details, then Install anyway. Open Splitie and create or join a trip.',
+    body: 'If Play Protect warns you, choose More details, then Install anyway. Open Splivia and create or join a trip.',
   },
 ];
 
-const powershell = 'Get-FileHash .\\splitie.apk -Algorithm SHA256';
-const unix = 'sha256sum splitie.apk';
+const powershell = 'Get-FileHash .\\splivia.apk -Algorithm SHA256';
+const unix = 'sha256sum splivia.apk';
 
 export function Install() {
   return (
@@ -32,7 +32,7 @@ export function Install() {
               {' '}Android.
             </h2>
             <p className="install-lede">
-              Splitie Android 7.0 or newer.
+              Splivia Android 7.0 or newer.
             </p>
           </div>
 
@@ -66,7 +66,7 @@ export function Install() {
             </summary>
             <div className="install-detail-body">
               <p>
-                Compare the hash you calculate below with the SHA-256 digest beside splitie.apk under
+                Compare the hash you calculate below with the SHA-256 digest beside splivia.apk under
                 Assets on the <a className="underline" href={`${RELEASES_URL}/latest`}>latest GitHub release</a>.
               </p>
 
@@ -124,7 +124,7 @@ export function Install() {
                 </div>
                 <div>
                   <dt>Photos / media</dt>
-                  <dd>Only when you pick a profile avatar. Splitie does not browse your gallery.</dd>
+                  <dd>Only when you pick a profile avatar. Splivia does not browse your gallery.</dd>
                 </div>
                 <div>
                   <dt>Network access</dt>

@@ -7,8 +7,8 @@ export default async function nextConfig(): Promise<NextConfig> {
   const release = await getLatestRelease();
   return {
     env: {
-      SPLITIE_APK_VERSION: release.version,
-      SPLITIE_APK_DATE: release.date,
+      SPLIVIA_APK_VERSION: release.version,
+      SPLIVIA_APK_DATE: release.date,
     },
     output: 'export',
     images: {

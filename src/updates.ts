@@ -13,6 +13,16 @@ export type UpdateEntry = {
 
 export const updates: UpdateEntry[] = [
   {
+    version: '1.0.4',
+    date: '2026-12-22',
+    title: 'Meet Splivia',
+    notes: [
+      'Trip invitations and shared summaries now use splivia.xyz.',
+      'Android installs Splivia as a separate app. Keep your previous app until you have checked your data.',
+    ],
+    type: 'apk',
+  },
+  {
     version: '1.0.3',
     date: '2026-12-20',
     title: 'Invite friends with a link',
@@ -49,7 +59,7 @@ export const updates: UpdateEntry[] = [
     date: '2026-11-11',
     title: 'Initial release',
     notes: [
-      'First public release of Splitie for Android.',
+      'First public release of Splivia for Android.',
       'Create trips and add shared expenses that split equally, exactly, by percent or by shares.',
       'See the fewest transfers that settle a trip, then record a payment as made.',
       'Keep a separate personal ledger with monthly budgets, category charts and a CSV export.',

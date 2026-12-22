@@ -5,7 +5,7 @@ const catalog = {
   medium: 'social referral ai_referral organic search paid paid_social email cpc qr direct unknown',
   campaign: 'launch organic_invites trip_summaries beta campus creators summer winter friends newsletter brand awareness retargeting travel',
   content: 'bio story stories reel reels post video description profile banner button link dm comment feed qr ad carousel',
-  term: 'expenses trip split split_bill split_bills bill_splitting expense_sharing group_travel travel friends roommates splitie',
+  term: 'expenses trip split split_bill split_bills bill_splitting expense_sharing group_travel travel friends roommates splivia',
 };
 const referrers = {
   'instagram.com':'instagram','linkedin.com':'linkedin','lnkd.in':'linkedin','reddit.com':'reddit',
@@ -17,7 +17,7 @@ const referrers = {
   'google.com':'google','google.co.in':'google','google.co.uk':'google','google.ca':'google',
   'google.com.au':'google','google.de':'google','google.fr':'google',
 };
-export const cookieName = 'splitie_marketing_v1';
+export const cookieName = 'splivia_marketing_v1';
 export const crawler = agent => /bot|crawler|spider|preview|facebookexternalhit|whatsapp|slack|discord|telegrambot|headlesschrome/i.test(agent);
 export function clean(key, input) {
   if (typeof input !== 'string') return '';
@@ -34,7 +34,7 @@ function referrer(raw) {
   if (!raw) return 'direct';
   try {
     const host = new URL(raw).hostname;
-    if (host === 'splitie.xyz' || host.endsWith('.splitie.xyz')) return 'internal';
+    if (host === 'splivia.xyz' || host.endsWith('.splivia.xyz')) return 'internal';
     return Object.entries(referrers).find(([domain]) => host === domain || host.endsWith('.'+domain))?.[1] ?? 'unknown';
   } catch { return 'unknown'; }
 }

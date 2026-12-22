@@ -1,5 +1,5 @@
 {
-  "name": "splitie-website",
+  "name": "splivia-website",
   "main": "worker.mjs",
   "vars": {
     "ANDROID_SHA256": "D0:ED:30:33:FE:FD:A9:28:99:46:73:B5:94:D7:5B:93:9A:5B:04:9A:02:99:87:30:1A:29:F7:CD:8A:6B:DB:46",

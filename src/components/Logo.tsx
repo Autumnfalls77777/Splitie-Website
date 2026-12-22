@@ -32,7 +32,7 @@ export function Logo({
         <span
           className={`font-display font-extrabold leading-none tracking-[-0.06em] ${wordmarkClassName}`}
         >
-          splitie
+          splivia
         </span>
         <span className="mb-[0.18em] ml-[3px] h-[0.22em] w-[0.22em] rounded-full bg-lime-deep" />
       </span>

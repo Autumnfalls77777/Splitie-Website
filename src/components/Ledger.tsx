@@ -30,7 +30,7 @@ export function Ledger() {
             {' '}minus the group chat.
           </h2>
           <p className="section-lede">
-            Splitie keeps the whole trip in one ledger. Add an expense, choose how it should split,
+            Splivia keeps the whole trip in one ledger. Add an expense, choose how it should split,
             and it finds the shortest path back to zero.
           </p>
 

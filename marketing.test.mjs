@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import worker from './worker.mjs';
 import {touch,updateTouches,readConsent,cookieName,properties} from './public/attribution.mjs';
 
-const host='https://splitie.xyz';
+const host='https://splivia.xyz';
 const key='01234567-abcd-4def-8abc-123456789012';
 const state={id:key,...updateTouches(null,touch('?utm_source=instagram&utm_medium=social&utm_campaign=launch&utm_content=bio&utm_term=trip',''))};
 const cookie=cookieName+'='+encodeURIComponent(JSON.stringify(state));
@@ -77,7 +77,7 @@ test('invitation pages never request a trip summary or disclose a ledger',async 
   assert.match(res.headers.get("X-Robots-Tag"), /noindex/);
   assert.match(html,/return to the original invitation/);
   assert.match(html,/href="\/download"/);
-  assert.ok(html.includes('splitie://t/i_'+key));
+  assert.ok(html.includes('splivia://t/i_'+key));
   assert.doesNotMatch(html,/Total spent|member_count|trip_name/);
   assert.equal(payloads.length,0);
 });
@@ -112,11 +112,11 @@ test('visit reports capture outcome without disclosing cookies or upstream error
   const {payloads,run}=setup(t);
   const visit=()=>run('/api/marketing/website_visited','POST');
   const accepted=await visit();
-  assert.equal(accepted.headers.get('X-Splitie-Analytics'),'accepted');
-  assert.equal(payloads[0].distinct_id,'splitie-web-'+key);
+  assert.equal(accepted.headers.get('X-Splivia-Analytics'),'accepted');
+  assert.equal(payloads[0].distinct_id,'splivia-web-'+key);
   assert.equal(payloads[0].properties.utm_source,'instagram');
   const skipped=await run('/api/marketing/website_visited','POST',{dnt:'1'});
-  assert.equal(skipped.headers.get('X-Splitie-Analytics'),'skipped');
+  assert.equal(skipped.headers.get('X-Splivia-Analytics'),'skipped');
   assert.equal(payloads.length,1);
   const warnings=t.mock.method(console,'warn',()=>{});
   globalThis.fetch.mock.mockImplementationOnce(async()=>new Response('private',{status:401}));

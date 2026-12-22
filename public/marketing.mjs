@@ -5,7 +5,7 @@ function start() {
   const invite = document.body.dataset.invitation === 'true';
   const consent = () => { try { return readConsent(document.cookie); } catch { return null; } };
   const cookie = (name,value,ttl) => {
-    const domain = location.hostname === 'splitie.xyz' || location.hostname === 'www.splitie.xyz' ? '; Domain=splitie.xyz' : '';
+    const domain = location.hostname === 'splivia.xyz' || location.hostname === 'www.splivia.xyz' ? '; Domain=splivia.xyz' : '';
     document.cookie = name+'='+value+'; Path=/; Max-Age='+ttl+'; SameSite=Lax; Secure'+domain;
   };
   const sent = new Set();
@@ -45,18 +45,18 @@ function start() {
     panel.append(copy);
     button('Decline', () => {
       cookie(cookieName,'',0);
-      cookie('splitie_measure','off',30*86400);
+      cookie('splivia_measure','off',30*86400);
       collapse();
     });
     button('Allow', () => {
-      cookie('splitie_measure','',0);
+      cookie('splivia_measure','',0);
       enable();
       collapse();
     });
   }
   document.body.append(panel);
   if (consent()) { enable(); collapse(); }
-  else if (document.cookie.split(/;\s*/).includes('splitie_measure=off')) collapse();
+  else if (document.cookie.split(/;\s*/).includes('splivia_measure=off')) collapse();
   else expand();
   document.addEventListener('click', event => {
     const a = event.target.closest?.('a');

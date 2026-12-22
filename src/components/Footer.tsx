@@ -18,7 +18,7 @@ export function Footer() {
 
         <div className="footer-grid">
           <div>
-            <a href="#top" className="text-ink" aria-label="Splitie, back to top">
+            <a href="#top" className="text-ink" aria-label="Splivia, back to top">
               <Logo markClassName="h-8 w-8" wordmarkClassName="text-[1.75rem]" />
             </a>
             <p className="footer-note">
@@ -67,7 +67,7 @@ export function Footer() {
             <section id="terms" className="scroll-mt-24">
               <h3>Terms</h3>
               <p>
-                You must be 18 or older. Splitie records expenses and settlements. Payments
+                You must be 18 or older. Splivia records expenses and settlements. Payments
                 happen outside the app. Share codes and links carefully. Deleting your account
                 removes trips you host for everyone.
               </p>
@@ -78,7 +78,7 @@ export function Footer() {
         </div>
 
         <div className="footer-bottom">
-          <p>© {new Date().getFullYear()} Splitie. Made by Autumn (Prabal Jaiswal).</p>
+          <p>© {new Date().getFullYear()} Splivia. Made by Autumn (Prabal Jaiswal).</p>
           <p>
             Android 7.0+ · v{APK_VERSION} · Not on the Play Store.
           </p>

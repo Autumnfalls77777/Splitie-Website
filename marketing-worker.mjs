@@ -1,7 +1,7 @@
 import { crawler, properties, readConsent } from './public/attribution.mjs';
 
 const browserEvents = ['website_visited','download_page_viewed','apk_download_clicked','trip_invite_opened'];
-const allowedHosts = ['https://splitie.xyz', 'https://www.splitie.xyz'];
+const allowedHosts = ['https://splivia.xyz', 'https://www.splivia.xyz'];
 
 async function deliver(request, env, event) {
   const timestamp = new Date().toISOString();
@@ -15,7 +15,7 @@ async function deliver(request, env, event) {
   const payload = {
     api_key: env.POSTHOG_PROJECT_TOKEN,
     event, timestamp,
-    distinct_id: 'splitie-web-' + state.id,
+    distinct_id: 'splivia-web-' + state.id,
     properties: {
       $geoip_disable: true, $process_person_profile: false,
       schema_version: 2, platform: 'website', is_test: env.ANALYTICS_TEST === 'true',
@@ -51,7 +51,7 @@ export async function marketing(request, env) {
   // Browser sends with keepalive and never waits on this response for navigation.
   const outcome = await report(request,env,event);
   const status = {accepted:204, skipped:204, limited:429, unconfigured:503, rejected:502, unavailable:503}[outcome];
-  return new Response(null,{status,headers:{'Cache-Control':'no-store','X-Splitie-Analytics':outcome}});
+  return new Response(null,{status,headers:{'Cache-Control':'no-store','X-Splivia-Analytics':outcome}});
 }
 
 export function downloadResponse(request,env,ctx,response) {

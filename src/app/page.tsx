@@ -8,26 +8,26 @@ import { Support } from '@/components/Support';
 import { UpdatesSection } from '@/components/UpdatesSection';
 import { APK_VERSION } from '@/config';
 
-const title = 'Splitie — Split Expenses with Friends & Groups';
+const title = 'Splivia — Split Expenses with Friends & Groups';
 const description =
-  'Split bills with friends, roommates and travel groups. Track shared expenses, see who owes whom and record settlements. Download Splitie for Android.';
+  'Split bills with friends, roommates and travel groups. Track shared expenses, see who owes whom and record settlements. Download Splivia for Android.';
 
-const home = 'https://splitie.xyz/';
-const preview = { url: home + 'share.png', width: 1200, height: 630, alt: 'Splitie — Split shared expenses on Android' };
+const home = 'https://splivia.xyz/';
+const preview = { url: home + 'share.png', width: 1200, height: 630, alt: 'Splivia — Split shared expenses on Android' };
 
 export const metadata: Metadata = {
   metadataBase: new URL(home),
   alternates: { canonical: home },
   title,
   description,
-  applicationName: 'Splitie',
+  applicationName: 'Splivia',
   keywords: [
     'split expenses',
     'trip expense splitter',
     'expense sharing app',
     'settle up',
     'Android APK',
-    'Splitie',
+    'Splivia',
   ],
   authors: [{ name: 'Prabal Jaiswal' }],
   creator: 'Prabal Jaiswal',
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
     type: 'website',
     url: home,
     images: [preview],
-    siteName: 'Splitie',
+    siteName: 'Splivia',
     locale: 'en_IN',
   },
   twitter: {
@@ -61,18 +61,18 @@ const structuredData = {
   '@graph': [
     {
       '@type': 'WebSite',
-      '@id': 'https://splitie.xyz/#website',
-      name: 'Splitie',
-      url: 'https://splitie.xyz/',
-      about: { '@id': 'https://splitie.xyz/#app' },
+      '@id': 'https://splivia.xyz/#website',
+      name: 'Splivia',
+      url: 'https://splivia.xyz/',
+      about: { '@id': 'https://splivia.xyz/#app' },
     },
     {
       '@type': 'SoftwareApplication',
-      '@id': 'https://splitie.xyz/#app',
-      name: 'Splitie',
-      url: 'https://splitie.xyz/',
-      image: 'https://splitie.xyz/share.png',
-      downloadUrl: 'https://splitie.xyz/download',
+      '@id': 'https://splivia.xyz/#app',
+      name: 'Splivia',
+      url: 'https://splivia.xyz/',
+      image: 'https://splivia.xyz/share.png',
+      downloadUrl: 'https://splivia.xyz/download',
       applicationCategory: 'FinanceApplication',
       operatingSystem: 'Android 7.0+',
       softwareVersion: APK_VERSION,
@@ -84,10 +84,10 @@ const structuredData = {
 };
 
 const questions = [
-  ['Can I use Splitie for everyday bills?', 'Yes. A trip is a shared tab. Create one for a holiday, a house share or a dinner and invite the people splitting the bills.'],
+  ['Can I use Splivia for everyday bills?', 'Yes. A trip is a shared tab. Create one for a holiday, a house share or a dinner and invite the people splitting the bills.'],
   ['How do we split a bill if everyone owes a different amount?', 'Add the expense, select who paid and choose who shares it. Split equally or enter exact amounts, percentages or shares. For example, split a taxi equally and dinner by what each person ordered.'],
-  ['Does Splitie transfer money?', 'Splitie calculates who owes whom. Pay each other separately, then record the settlement to update the group balances.'],
-  ['How do I install Splitie?', 'On Android 7.0 or newer, use Download to get the latest APK. Follow the installation and file verification steps on this page. You can install it without the Play Store.'],
+  ['Does Splivia transfer money?', 'Splivia calculates who owes whom. Pay each other separately, then record the settlement to update the group balances.'],
+  ['How do I install Splivia?', 'On Android 7.0 or newer, use Download to get the latest APK. Follow the installation and file verification steps on this page. You can install it without the Play Store.'],
 ];
 
 export default function HomePage() {

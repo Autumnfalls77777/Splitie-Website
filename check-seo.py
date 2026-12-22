@@ -7,7 +7,7 @@ from urllib.robotparser import RobotFileParser
 from xml.etree import ElementTree
 
 root = Path('out')
-home = 'https://splitie.xyz/'
+home = 'https://splivia.xyz/'
 urls = ElementTree.parse(root / 'sitemap.xml').findall('{*}url/{*}loc')
 assert [url.text for url in urls] == [home, home + "privacy/", home + "terms/"]
 rules = RobotFileParser()

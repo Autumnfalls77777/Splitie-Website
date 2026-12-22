@@ -243,7 +243,7 @@ export function TripDeck() {
               }}
             >
               <div className="receipt-head">
-                <span>Splitie / {trip.place}</span>
+                <span>Splivia / {trip.place}</span>
                 <span>{trip.people}</span>
               </div>
 

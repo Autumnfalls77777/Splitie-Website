@@ -7,4 +7,4 @@ Allow: /
 User-agent: GPTBot
 Disallow: /
 
-Sitemap: https://splitie.xyz/sitemap.xml
+Sitemap: https://splivia.xyz/sitemap.xml

@@ -34,7 +34,7 @@ export function Nav() {
         <a
           href="#top"
           className="text-ink transition-opacity hover:opacity-75"
-          aria-label="Splitie home"
+          aria-label="Splivia home"
         >
           <Logo markClassName="h-7 w-7 md:h-8 md:w-8" wordmarkClassName="text-2xl md:text-[1.65rem]" />
         </a>

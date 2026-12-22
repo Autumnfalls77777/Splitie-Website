@@ -77,7 +77,7 @@ export function PhoneMockup() {
     <div
       className="relative mx-auto w-full max-w-[330px]"
       role="img"
-      aria-label="Splitie home screen showing the total balance, quick actions, an active trip, monthly spending and recent activity"
+      aria-label="Splivia home screen showing the total balance, quick actions, an active trip, monthly spending and recent activity"
     >
       <div aria-hidden="true" className="phone-shell">
         <div className="phone-notch" />
