@@ -19,7 +19,7 @@ export function Founder() {
           <div className="relative grid size-40 place-items-center overflow-hidden rounded-full bg-lime font-display text-6xl font-extrabold tracking-tighter text-on-lime ring-1 ring-lime ring-offset-4 ring-offset-surface lg:size-52">
             {hasPortrait ? (
               <img src="/founder.jpg" alt="Prabal Jaiswal" width="400" height="400"
-                loading="lazy" className="absolute inset-0 size-full object-cover object-[50%_17%]" />
+                loading="lazy" className="absolute inset-0 size-full object-cover object-[50%_21%] origin-[76%_25%] scale-125" />
             ) : <span aria-hidden="true">PJ</span>}
           </div>
           <p className="mt-7 font-display text-3xl font-extrabold tracking-tight">Prabal Jaiswal</p>
