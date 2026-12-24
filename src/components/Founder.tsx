@@ -16,10 +16,10 @@ export function Founder() {
     <section id="founder" aria-labelledby="founder-title" className="section-pad scroll-mt-16 border-t border-line bg-surface">
       <div className="container-page grid items-center gap-12 md:grid-cols-[2fr_3fr] md:gap-16">
         <div className="flex flex-col items-center text-center">
-          <div className="relative grid size-40 place-items-center overflow-hidden rounded-full bg-lime font-display text-6xl font-extrabold tracking-tighter text-on-lime ring-1 ring-lime ring-offset-4 ring-offset-surface lg:size-52">
+          <div className="relative grid w-40 aspect-[1618/1884] place-items-center overflow-hidden rounded-lg bg-lime font-display text-6xl font-extrabold tracking-tighter text-on-lime ring-1 ring-lime ring-offset-4 ring-offset-surface lg:w-52">
             {hasPortrait ? (
-              <img src="/founder.jpg" alt="Prabal Jaiswal" width="400" height="400"
-                loading="lazy" className="absolute inset-0 size-full object-cover object-[50%_21%] origin-[76%_25%] scale-125" />
+              <img src="/founder.jpg" alt="Prabal Jaiswal" width="1618" height="1884"
+                loading="lazy" className="absolute inset-0 size-full object-contain" />
             ) : <span aria-hidden="true">PJ</span>}
           </div>
           <p className="mt-7 font-display text-3xl font-extrabold tracking-tight">Prabal Jaiswal</p>
