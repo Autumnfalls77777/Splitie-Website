@@ -1,9 +1,9 @@
 const testimonials = [
-  ['Astha', 'Me and my roommates have been using this for like a month now. Way easier than the group chat math we used to do.'],
+  ['Vaibhav Mishra', 'Humare group mein hamesha confusion hota tha ki kisne kitna diya, ab wo nahi hota.', 'hi-Latn'],
   ['Nitin Kushwah', 'Used it on a trip with 5 people. Honestly just nice to not have to remember who paid for what.'],
   ['Shreyansh Singh', 'Groceries, rent, random pizza orders, sab ek jagah track ho jata hai. Pehle alag alag jagah likhte the.', 'hi-Latn'],
   ['Saiyam Bajpai', 'App is simple, didn’t have to figure anything out, just added expenses as we went.'],
-  ['Vaibhav Mishra', 'Humare group mein hamesha confusion hota tha ki kisne kitna diya, ab wo nahi hota.', 'hi-Latn'],
+  ['Astha', 'Me and my roommates have been using this for like a month now. Way easier than the group chat math we used to do.'],
   ['Ravindra Singh', 'Nothing fancy, just does what it says, which is honestly all I wanted.'],
   ['Udit Amoda', 'Been splitting bills with 3 roommates for a while now. This is the first app we didn’t stop using after a week.'],
   ['Arpit Verma', 'Switched from writing it on a whiteboard in the kitchen to this. Overdue change honestly.'],
