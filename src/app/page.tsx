@@ -6,6 +6,7 @@ import { Install } from '@/components/Install';
 import { Ledger } from '@/components/Ledger';
 import { Nav } from '@/components/Nav';
 import { Support } from '@/components/Support';
+import { Testimonials } from '@/components/Testimonials';
 import { UpdatesSection } from '@/components/UpdatesSection';
 import { ReleaseSchema } from '@/components/LatestRelease';
 
@@ -104,6 +105,7 @@ export default function HomePage() {
 
       <main id="main" tabIndex={-1} className="focus:outline-none">
         <Hero />
+        <Testimonials />
         <Ledger />
         <Install />
         <UpdatesSection />
