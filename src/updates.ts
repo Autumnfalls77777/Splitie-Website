@@ -13,6 +13,17 @@ export type UpdateEntry = {
 
 export const updates: UpdateEntry[] = [
   {
+    version: '1.0.7',
+    date: '2026-12-24',
+    title: 'A smoother start with Splivia',
+    notes: [
+      'Sign in with an email link. New users can set a password after confirming their email or skip it.',
+      'After you confirm your avatar, the survey opens right there. If your profile is still loading, you’ll see a progress indicator.',
+      'We removed the test notification button from Settings. The settle-up reminder switch is still available.',
+    ],
+    type: 'apk',
+  },
+  {
     version: '1.0.6',
     date: '2026-12-22',
     title: 'See who owes whom at a glance',
